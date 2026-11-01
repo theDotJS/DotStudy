@@ -66,6 +66,32 @@ pela metade.
 | F6  | Toda questão tem **exatamente uma** alternativa com `"correta": true`           | Zero corretas reprova todo mundo; duas confundem a correção |
 | F7  | `url` começa com `https://`                                                     | Link quebrado ou inseguro na tela de fonte                  |
 
+A regra F3 confere o domínio da `url` contra `apps/api/prisma/conteudo/fontes-permitidas.json`.
+Um domínio na lista aceita também os subdomínios dele: `edu.br` aceita `ufsc.edu.br`. Hoje a lista
+tem `pt.wikipedia.org` e `edu.br`, que são as fontes citadas no plano. Quando a Gabrielly fechar
+`docs/fontes-permitidas.md`, os domínios de lá entram nesse arquivo.
+
+## 3.1 Como rodar
+
+```bash
+npm run db:seed            # grava apps/api/prisma/conteudo/trilha.json
+npm run db:seed:exemplo    # grava a trilha de exemplo (conteúdo falso, só para desenvolver)
+```
+
+O seed não cria uma segunda trilha. Ele atualiza no lugar a trilha que a API já serve: nível por
+`ordem`, questão por `ordem`, alternativa por `rotulo`. Por isso, trocar o exemplo pelo conteúdo
+real é só rodar `npm run db:seed` quando o `trilha.json` existir.
+
+Se o arquivo novo tiver **menos** níveis que o banco, o seed para. Apagar um nível apaga junto as
+tentativas e o progresso ligados a ele. Se for isso mesmo, rode com a flag:
+
+```bash
+npm run db:seed -- --remover-niveis-extras
+```
+
+O código está em `apps/api/prisma/seed.ts`, e as regras F1 a F7 em `validar-conteudo.ts`, com
+teste em `validar-conteudo.spec.ts`.
+
 ## 4. O que não vai neste arquivo
 
 - Conteúdo reprovado na validação, e o motivo da reprovação. Isso vai para a planilha de validação

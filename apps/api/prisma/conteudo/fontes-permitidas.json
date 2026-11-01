@@ -1,0 +1,4 @@
+{
+  "responsavel": "Gabrielly. A lista oficial, com a justificativa de cada fonte, fica em docs/fontes-permitidas.md. Este arquivo so repete os dominios para o seed conferir a regra F3.",
+  "dominios": ["pt.wikipedia.org", "edu.br"]
+}

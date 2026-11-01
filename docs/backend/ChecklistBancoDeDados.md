@@ -25,7 +25,7 @@ attempts         id, user_id, question_id, alternative_id, correta, criado_em
 - [ ] **S2 · Rodar a primeira migration** — `prisma migrate dev`. **CRITÉRIO:** as tabelas aparecem no painel do banco.
 - [ ] **S2 · Definir a política de migrations** — Só uma pessoa gera migration por vez, e sempre avisa no grupo. Migration conflitante é um dos bugs mais chatos de desfazer.
 - [ ] **S3 · Criar índices nas chaves de busca** — `user_progress(user_id, level_id)` e `levels(track_id, ordem)`. Explicar no TCC por que índice acelera consulta.
-- [ ] **S4 · Escrever o script de seed** — Lê o JSON de conteúdo aprovado e insere no banco. Precisa ser rodável quantas vezes for preciso sem duplicar registro (`upsert`).
+- [x] **S4 · Escrever o script de seed** — Lê o JSON de conteúdo aprovado e insere no banco. Precisa ser rodável quantas vezes for preciso sem duplicar registro (`upsert`). _Feito em 01/11: `npm run db:seed` e `npm run db:seed:exemplo`. Ver docs/formato-do-conteudo.md, seção 3.1._
 - [ ] **S5 · Popular ambiente de desenvolvimento com dados falsos** — Usuários e progressos de mentira para o frontend testar sem depender de cadastro manual.
 - [ ] **S8 · Rotina de backup** — Exportar o banco antes de qualquer mudança grande. Uma pasta com o dump datado já resolve.
 - [ ] **S9 · Documentar o dicionário de dados** — Tabela por tabela, campo por campo, o que cada coisa significa. Vai direto para o anexo da monografia.

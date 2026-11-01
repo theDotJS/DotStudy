@@ -1,0 +1,1448 @@
+{
+  "trilha": {
+    "titulo": "Trilha de exemplo",
+    "descricao": "Conteúdo falso para desenvolver e testar. Não vai para o betateste nem para a banca."
+  },
+  "niveis": [
+    {
+      "ordem": 1,
+      "titulo": "Nível 1 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 1 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 1, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 1, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 1, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 1, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 1, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 2,
+      "titulo": "Nível 2 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 2 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 2, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 2, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 2, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 2, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 2, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 3,
+      "titulo": "Nível 3 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 3 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 3, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 3, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 3, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 3, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 3, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 4,
+      "titulo": "Nível 4 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 4 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 4, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 4, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 4, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 4, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 4, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 5,
+      "titulo": "Nível 5 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 5 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 5, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 5, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 5, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 5, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 5, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 6,
+      "titulo": "Nível 6 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 6 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 6, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 6, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 6, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 6, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 6, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 7,
+      "titulo": "Nível 7 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 7 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 7, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 7, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 7, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 7, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 7, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 8,
+      "titulo": "Nível 8 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 8 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 8, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 8, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 8, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 8, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 8, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 9,
+      "titulo": "Nível 9 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 9 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 9, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 9, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 9, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 9, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 9, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 10,
+      "titulo": "Nível 10 de exemplo",
+      "objetivo": "Ao final, a pessoa consegue testar o nível 10 do fluxo.",
+      "conteudo": "**Conteúdo de exemplo, não é material de estudo.** Este texto existe para o time testar o mapa, a tela de nível e o desbloqueio enquanto o conteúdo aprovado não chega.\n\nEm cada questão deste nível a resposta certa é a alternativa marcada com \"(certa)\". Acerte 4 das 5 para passar.\n\n- Item de lista para conferir o markdown\n- Outro item",
+      "fontes": [
+        {
+          "titulo": "Wikipédia: Página principal",
+          "url": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
+        }
+      ],
+      "questoes": [
+        {
+          "ordem": 1,
+          "enunciado": "Nível 10, questão 1: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "enunciado": "Nível 10, questão 2: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "enunciado": "Nível 10, questão 3: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "enunciado": "Nível 10, questão 4: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c (certa)",
+              "correta": true
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d",
+              "correta": false
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "enunciado": "Nível 10, questão 5: qual alternativa está certa?",
+          "alternativas": [
+            {
+              "rotulo": "a",
+              "texto": "Alternativa a",
+              "correta": false
+            },
+            {
+              "rotulo": "b",
+              "texto": "Alternativa b",
+              "correta": false
+            },
+            {
+              "rotulo": "c",
+              "texto": "Alternativa c",
+              "correta": false
+            },
+            {
+              "rotulo": "d",
+              "texto": "Alternativa d (certa)",
+              "correta": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

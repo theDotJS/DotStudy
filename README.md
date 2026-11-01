@@ -73,6 +73,17 @@ Crie as tabelas (rode de novo sempre que alguém mesclar uma migration nova na `
 npm run db:migrate
 ```
 
+Coloque o conteúdo da trilha no banco. Enquanto o conteúdo aprovado não existe, use a trilha de
+exemplo (10 níveis falsos, para testar o mapa e o desbloqueio):
+
+```bash
+npm run db:seed:exemplo
+```
+
+Quando `apps/api/prisma/conteudo/trilha.json` existir, o comando passa a ser `npm run db:seed`.
+Pode rodar quantas vezes quiser: ele atualiza a trilha no lugar, sem duplicar e sem apagar o
+progresso de ninguém. Se o arquivo tiver erro, ele diz qual nível e qual questão, e não grava nada.
+
 Para derrubar: `npm run db:down`. Os dados ficam salvos.
 
 ### 5. Rodar
