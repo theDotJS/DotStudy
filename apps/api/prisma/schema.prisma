@@ -27,6 +27,8 @@ model Usuario {
 
   tentativas Tentativa[]
   conclusoes ConclusaoNivel[]
+  trilhaPersonalizada Trilha?
+  geracao GeracaoTrilha?
 
   @@map("usuarios")
 }
@@ -38,10 +40,22 @@ model Trilha {
   titulo    String
   descricao String
   criadoEm  DateTime @default(now())
+  usuarioId String? @unique
+  usuario Usuario? @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
   niveis Nivel[]
 
   @@map("trilhas")
+}
+
+model GeracaoTrilha {
+  usuarioId String @id
+  tentativas Int @default(0)
+  emAndamento Boolean @default(false)
+  reservaId String?
+  atualizadoEm DateTime @updatedAt
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  @@map("geracoes_trilha")
 }
 
 // RN-02 depende de `ordem`: um nivel abre quando o de ordem anterior fecha.

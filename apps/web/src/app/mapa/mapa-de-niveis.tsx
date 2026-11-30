@@ -17,7 +17,7 @@ import { Caminho } from "./caminho";
 import styles from "./mapa.module.css";
 import { MenuLateral, Topo } from "./moldura";
 import { ACERTOS_PARA_PASSAR, NOTA_DE_CORTE, QUESTOES_POR_NIVEL } from "./regras";
-import type { NivelDoMapa, RespostaProgresso, RespostaTrilhas, Trilha } from "./tipos";
+import type { NivelDoMapa, RespostaProgresso, Trilha } from "./tipos";
 
 type Carga =
   | { status: "carregando" }
@@ -68,11 +68,11 @@ export function MapaDeNiveis() {
     let cancelado = false;
     Promise.all([
       api<RespostaProgresso>("/me/progress"),
-      api<RespostaTrilhas>("/tracks").catch(() => null),
+      api<{ trilha: Trilha | null }>("/me/dotchat"),
     ])
-      .then(([progresso, listaDeTrilhas]) => {
+      .then(([progresso, dados]) => {
         if (cancelado) return;
-        const trilha = listaDeTrilhas?.trilhas.find((t) => t.id === progresso.trilhaId) ?? null;
+        const trilha = dados.trilha;
         setCarga({ status: "pronto", trilha, niveis: progresso.niveis });
       })
       .catch((erro: unknown) => {
@@ -81,6 +81,10 @@ export function MapaDeNiveis() {
         if (erro instanceof ErroDaApi && erro.status === 401) {
           apagarToken();
           router.replace("/login");
+          return;
+        }
+        if (erro instanceof ErroDaApi && erro.codigo === "TRILHA_NAO_ENCONTRADA") {
+          router.replace("/dotchat");
           return;
         }
         setCarga({ status: "erro", mensagem: mensagemDoErro(erro) });

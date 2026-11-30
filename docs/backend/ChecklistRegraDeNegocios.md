@@ -18,7 +18,7 @@
 - [x] **S6 · Implementar o registro de tentativa** — Toda submissão vira linha em `attempts`, mesmo reprovada. Esses dados são a matéria-prima da análise do TCC. _Feito em 13/10: tabela tentativas (o schema usa nomes em português)._
 - [x] **S7 · Implementar o desbloqueio** — Aprovação em um nível libera o próximo, dentro de uma transação de banco (ou grava tudo, ou não grava nada).
 - [x] **S7 · Escrever testes das regras** — No mínimo: nível 1 começa aberto; 69% reprova e 70% aprova; nível 3 não abre com nível 2 pendente. **CRITÉRIO:** os testes rodam com um comando e passam. _Feito em 13/10: npm test (regras puras) e npm run test:e2e (fluxo completo com banco), em apps/api._
-- [ ] **S9 · Documentar cada regra e sua justificativa** — Por que 70% e não 60%. A banca pergunta.
+- [ ] **S9 · Documentar cada regra e sua justificativa** — Por que 70% e não 60%. A banca pergunta. _A justificativa dos 70% já está em docs/regras-de-negocio.md. Falta o resto das regras e a resposta do orientador sobre fundamentação._
 
 ---
 

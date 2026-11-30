@@ -1,4 +1,5 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import { AuthService, RespostaDeAutenticacao } from './auth.service.js';
 import { EntrarDto } from './dto/entrar.dto.js';
 import { RegistrarDto } from './dto/registrar.dto.js';
@@ -14,8 +15,11 @@ export class AuthController {
   }
 
   // Login nao cria nada, entao devolve 200 e nao o 201 padrao do @Post.
+  // ThrottlerGuard: limite de tentativas contra forca bruta (auth/politica.ts). O 429 que ele
+  // lanca vira TENTATIVAS_EXCEDIDAS no FiltroDeErros.
   @Post('login')
   @HttpCode(200)
+  @UseGuards(ThrottlerGuard)
   entrar(@Body() dados: EntrarDto): Promise<RespostaDeAutenticacao> {
     return this.auth.entrar(dados);
   }

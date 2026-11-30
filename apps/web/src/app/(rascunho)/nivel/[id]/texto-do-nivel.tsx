@@ -10,15 +10,17 @@ function comNegrito(texto: string): ReactNode[] {
 }
 
 export function TextoDoNivel({ conteudo }: { conteudo: string }) {
-  const blocos = conteudo.trim().split(/\n\s*\n/);
+  const partes = conteudo.trim().split(/```[^\n]*\n([\s\S]*?)```/g);
 
   return (
     <>
-      {blocos.map((bloco, i) => {
+      {partes.flatMap((parte, indice) => indice % 2 === 1 ? [
+        <pre key={`codigo-${indice}`}><code>{parte.replace(/\n$/, "")}</code></pre>,
+      ] : parte.trim().split(/\n\s*\n/).filter(Boolean).map((bloco, i) => {
         const linhas = bloco.split("\n").map((linha) => linha.trim()).filter(Boolean);
         if (linhas.length && linhas.every((linha) => /^[-*]\s+/.test(linha))) {
           return (
-            <ul key={i}>
+            <ul key={`${indice}-${i}`}>
               {linhas.map((linha, j) => (
                 <li key={j}>{comNegrito(linha.replace(/^[-*]\s+/, ""))}</li>
               ))}
@@ -26,10 +28,10 @@ export function TextoDoNivel({ conteudo }: { conteudo: string }) {
           );
         }
         if (linhas.length === 1 && /^#{1,6}\s+/.test(linhas[0])) {
-          return <h3 key={i}>{comNegrito(linhas[0].replace(/^#{1,6}\s+/, ""))}</h3>;
+          return <h3 key={`${indice}-${i}`}>{comNegrito(linhas[0].replace(/^#{1,6}\s+/, ""))}</h3>;
         }
-        return <p key={i}>{comNegrito(linhas.join(" "))}</p>;
-      })}
+        return <p key={`${indice}-${i}`}>{comNegrito(linhas.join(" "))}</p>;
+      }))}
     </>
   );
 }

@@ -1,5 +1,10 @@
 # DotStudy — Regras de Negócio
 
+> Atualização da demonstração de 30/11/2026: o DotChat e uma trilha personalizada por conta
+> passam a integrar a demo. Cada usuário escolhe uma das quatro matérias e gera uma única
+> trilha de três níveis. A trilha salva é retomada sem nova geração. Falhas permitem nova
+> tentativa, até o limite de três chamadas por conta. O conteúdo de IA requer revisão humana.
+
 **Status:** rascunho para revisão. **Responsáveis:** Pedro e Gabriel.
 **Tarefa:** `S1 · Escrever as regras em português antes de virar código` (vencida em 06/09).
 **Regra do documento:** enquanto uma linha aqui estiver em aberto, ela não vira código.
@@ -84,6 +89,5 @@ pessoa abre o inspetor do navegador e vê a resposta. Isso invalida o mecanismo 
 
 ## 6. Fora do MVP
 
-Ranking, ligas, amigos, múltiplas trilhas, notificações, painel administrativo e o DotChat não têm
-regra de negócio definida porque não existem no MVP. Se alguém precisar de uma regra para algo
-desta lista, o pedido está fora de escopo. Freeze em 01/11.
+Ranking, ligas, amigos, notificações e painel administrativo continuam fora da demo.
+O DotChat e as trilhas personalizadas foram incluídos pela atualização no início deste documento.

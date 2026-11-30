@@ -1,8 +1,20 @@
 # DotStudy — Contrato da API
 
+> Atualização para a demo: `GET /me/dotchat` exige autenticação e retorna `{ trilha: null }`
+> ou `{ trilha: { id, titulo, descricao } }`. `POST /me/dotchat` exige autenticação e recebe
+> `{ materia, dificuldade }`: matéria é `trovadorismo`, `python`, `bhaskara` ou
+> `revolucao_industrial`; dificuldade tem 5 a 500 caracteres. Cria uma única trilha privada
+> com três níveis e retorna seus dados. Uma conta tem no máximo três chamadas de geração,
+> inclusive falhas. Erros incluem `TRILHA_EXISTENTE` (409), `GERACAO_EM_ANDAMENTO` e `LIMITE_DE_GERACOES` (429),
+> `IA_NAO_CONFIGURADA` e `GERACAO_FALHOU` (503). Sem `trilhaId`, `GET /me/progress`
+> agora usa a trilha personalizada da conta ou retorna 404. Trilhas personalizadas não
+> aparecem nas rotas públicas `/tracks`; níveis e progresso são acessíveis só ao dono.
+> `DADOS_NAO_PERMITIDOS` (422) recusa padrões evidentes de e-mail, link ou chave antes
+> da chamada. `DIFICULDADE_NAO_COMPREENDIDA` (422) pede reformulação quando o modelo
+> sinaliza entrada fora do objetivo ou insuficiente; essa chamada conta no limite de três.
+
 **Status:** implementado em 13/10. Todas as rotas abaixo existem em `apps/api` e são verificadas pelo
 teste `apps/api/test/fluxo.e2e-spec.ts`. **Responsável:** Pedro.
-**Exceção:** `429 TENTATIVAS_EXCEDIDAS` ainda não existe (tarefa `S6 · Limitar tentativas de login`, do Gabriel).
 **Base URL local:** `http://localhost:3333`
 
 ---
@@ -109,7 +121,11 @@ Prova que o servidor sobe e responde. Não toca no banco.
 
 **200** mesma forma do register.
 
-**Erros:** `401 CREDENCIAIS_INVALIDAS` · `429 TENTATIVAS_EXCEDIDAS` (ainda não implementado)
+**Erros:** `401 CREDENCIAIS_INVALIDAS` · `429 TENTATIVAS_EXCEDIDAS`
+
+> Limite: 5 tentativas por minuto por IP, certas ou erradas (`apps/api/src/auth/politica.ts`).
+> Passou do limite, até a senha certa recebe 429 até a janela fechar. O cabeçalho `Retry-After`
+> diz quantos segundos faltam. O limite vale só para esta rota.
 
 > A mensagem de 401 é sempre "E-mail ou senha incorretos", nunca "esse e-mail não existe".
 > Diferenciar as duas entrega a lista de quem tem conta para quem estiver testando de fora.
@@ -175,7 +191,7 @@ Conteúdo de um nível e as questões **sem gabarito** (RN-09).
 Estado de cada nível para o usuário do token. É a única chamada que o mapa precisa: traz ordem,
 título e estado de cada nível.
 
-**Parâmetro opcional:** `?trilhaId=uuid`. Sem ele, usa a trilha mais antiga (no MVP existe uma).
+**Parâmetro opcional:** `?trilhaId=uuid`. Sem ele, usa a trilha personalizada do usuário.
 
 **200**
 

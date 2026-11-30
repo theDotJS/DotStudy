@@ -4,8 +4,8 @@ Plataforma de estudos com progressão por níveis sequenciais. Projeto de TCC, s
 
 **Prazo do MVP:** 15/11/2026 · **Feature freeze:** 01/11/2026
 
-> **Tudo roda localmente.** Não há serviço pago, conta em nuvem ou deploy público neste momento.
-> Banco no seu computador, API no seu computador, site no seu computador.
+> **Banco, API e site rodam localmente.** A geração de trilhas no DotChat usa a API paga da
+> OpenAI e precisa de internet e de uma chave configurada. Veja [o guia da demo](docs/guia-dotchat-demo.md).
 
 ---
 
@@ -107,8 +107,8 @@ npm run dev:web
 | Endereço                                          | O que você deve ver                            |
 | ------------------------------------------------- | ---------------------------------------------- |
 | <http://localhost:3333/health>                    | `{"status":"ok"}`                              |
-| <http://localhost:3000>                           | Índice de desenvolvimento com a lista de rotas |
-| <http://localhost:3000/login>                     | A palavra "Login"                              |
+| <http://localhost:3000>                           | A tela de login (o site manda para lá)         |
+| <http://localhost:3000/dev>                       | Índice de desenvolvimento com a lista de rotas |
 | <http://localhost:3000/prototipos/menu/menu.html> | O protótipo com o menu lateral abrindo         |
 
 Se os quatro funcionam, seu ambiente está pronto. Essa é a tarefa `S0 · Montar o ambiente`.

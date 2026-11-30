@@ -9,6 +9,7 @@ export class TrilhasService {
 
   async listar() {
     const trilhas = await this.prisma.trilha.findMany({
+      where: { usuarioId: null },
       orderBy: { criadoEm: 'asc' },
       select: {
         id: true,
@@ -26,8 +27,8 @@ export class TrilhasService {
   }
 
   async listarNiveis(trilhaId: string) {
-    const trilha = await this.prisma.trilha.findUnique({
-      where: { id: trilhaId },
+    const trilha = await this.prisma.trilha.findFirst({
+      where: { id: trilhaId, usuarioId: null },
       select: {
         id: true,
         // Sem `conteudo`: o mapa so precisa de titulo e objetivo. Conteudo vem em GET /levels/:id.

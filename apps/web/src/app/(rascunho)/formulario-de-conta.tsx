@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import { ErroDaApi, api, salvarSessao, type RespostaDeSessao } from "@/lib/api";
+import { useEffect, useState, type FormEvent } from "react";
+import { ErroDaApi, api, lerToken, salvarSessao, type RespostaDeSessao } from "@/lib/api";
 import estilos from "./conta.module.css";
 import base from "./rascunho.module.css";
 
@@ -17,7 +17,14 @@ interface Campo {
   icone: string;
   tipo: string;
   autoComplete: string;
+  minLength?: number;
+  maxLength?: number;
 }
+
+// Mesmos limites da API (apps/api/src/auth/politica.ts, decisão C2). Mudou lá, muda aqui.
+// Só no cadastro: o login não diz nada sobre a senha, para não dar pista a quem tenta adivinhar.
+const SENHA_TAMANHO_MINIMO = 8;
+const SENHA_TAMANHO_MAXIMO = 128;
 
 interface Props {
   modo: "login" | "cadastro";
@@ -31,7 +38,15 @@ const CAMPOS: Record<Props["modo"], Campo[]> = {
   cadastro: [
     { nome: "nome", rotulo: "nome", icone: "fa-regular fa-user", tipo: "text", autoComplete: "name" },
     { nome: "email", rotulo: "e-mail", icone: "fa-regular fa-envelope", tipo: "email", autoComplete: "email" },
-    { nome: "senha", rotulo: "senha", icone: "fa-solid fa-lock", tipo: "password", autoComplete: "new-password" },
+    {
+      nome: "senha",
+      rotulo: "senha",
+      icone: "fa-solid fa-lock",
+      tipo: "password",
+      autoComplete: "new-password",
+      minLength: SENHA_TAMANHO_MINIMO,
+      maxLength: SENHA_TAMANHO_MAXIMO,
+    },
   ],
 };
 
@@ -56,6 +71,12 @@ export function FormularioDeConta({ modo }: Props) {
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const [errosPorCampo, setErrosPorCampo] = useState<Record<string, string>>({});
   const campos = CAMPOS[modo];
+
+  // Quem já entrou não precisa ver o formulário. Se o token estiver vencido, o mapa recebe 401,
+  // apaga o token e manda de volta para cá, então não há laço.
+  useEffect(() => {
+    if (lerToken()) router.replace("/mapa");
+  }, [router]);
 
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -104,6 +125,8 @@ export function FormularioDeConta({ modo }: Props) {
                 name={campo.nome}
                 type={campo.tipo}
                 autoComplete={campo.autoComplete}
+                minLength={campo.minLength}
+                maxLength={campo.maxLength}
                 placeholder={campo.rotulo}
                 required
                 aria-invalid={erro ? true : undefined}

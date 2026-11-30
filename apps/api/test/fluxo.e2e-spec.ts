@@ -1,8 +1,11 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
+import { vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
+import { LOGIN_TENTATIVAS_POR_JANELA } from '../src/auth/politica.js';
 import { configurarApp } from '../src/configurar-app.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
@@ -93,7 +96,7 @@ describe('Fluxo do MVP (e2e)', () => {
   afterAll(async () => {
     // onDelete: Cascade no schema leva junto niveis, questoes, tentativas e conclusoes.
     await prisma.usuario.deleteMany({
-      where: { email: { endsWith: DOMINIO } },
+      where: { email: { endsWith: `${sufixo}${DOMINIO}` } },
     });
     await prisma.trilha.deleteMany({ where: { id: trilhaId } });
     await app.close();
@@ -418,5 +421,93 @@ describe('Fluxo do MVP (e2e)', () => {
         .set('Authorization', `Bearer ${tokenB}`)
         .expect(403);
     });
+  });
+
+  // Fica por ultimo: depois do bloqueio, nenhum outro teste consegue fazer login nesta janela.
+  describe('limite de tentativas de login', () => {
+    it('S6: passou do limite, login devolve 429 TENTATIVAS_EXCEDIDAS, ate com a senha certa', async () => {
+      // Os testes acima ja gastaram tentativas nesta janela, entao o 429 pode chegar antes.
+      // Com LIMITE + 1 tentativas, ele chega de qualquer jeito.
+      let bloqueio: request.Response | undefined;
+      for (let i = 0; i <= LOGIN_TENTATIVAS_POR_JANELA && !bloqueio; i++) {
+        const r = await api()
+          .post('/auth/login')
+          .send({ email: `ana.${sufixo}${DOMINIO}`, senha: 'errada-errada' });
+        if (r.status === 429) bloqueio = r;
+        else expect(r.status).toBe(401);
+      }
+
+      expect(bloqueio?.body).toEqual({
+        erro: {
+          codigo: 'TENTATIVAS_EXCEDIDAS',
+          mensagem: 'Muitas tentativas. Aguarde e tente de novo.',
+        },
+      });
+      // O front pode usar este cabecalho para dizer quanto tempo falta.
+      expect(bloqueio?.headers['retry-after']).toBeDefined();
+
+      await api()
+        .post('/auth/login')
+        .send({ email: `ana.${sufixo}${DOMINIO}`, senha: 'senhaboa123' })
+        .expect(429);
+    });
+
+    it('o limite vale so para o login: cadastro e rotas protegidas seguem respondendo', async () => {
+      await api()
+        .post('/auth/register')
+        .send({
+          nome: 'Caca',
+          email: `caca.${sufixo}${DOMINIO}`,
+          senha: 'senhaboa123',
+        })
+        .expect(201);
+      await comoA(api().get(`/me/progress?trilhaId=${trilhaId}`)).expect(200);
+    });
+  });
+
+  it('gera uma trilha privada uma vez, após falha, sem chamar o provedor ao reabrir', async () => {
+    const config = app.get(ConfigService);
+    const chaveAnterior = config.get<string>('OPENAI_API_KEY');
+    config.set('OPENAI_API_KEY', 'chave-ficticia-para-teste');
+    const plano = { situacao: 'pronta', niveis: Array.from({ length: 3 }, (_, i) => ({
+      titulo: `Nivel ${i + 1}`, objetivo: 'Objetivo', conteudo: 'Explicação',
+      questoes: Array.from({ length: 5 }, () => ({ enunciado: 'Pergunta?', alternativas: [
+        { texto: 'Certa', correta: true }, { texto: 'B', correta: false },
+        { texto: 'C', correta: false }, { texto: 'D', correta: false },
+      ] })),
+    })) };
+    const provedor = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify({ situacao: 'esclarecer', niveis: [] }) }] }] }), { status: 200 }))
+      .mockResolvedValueOnce(new Response('', { status: 503 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify(plano) }] }] }), { status: 200 }));
+    vi.stubGlobal('fetch', provedor);
+    try {
+      const dados = { materia: 'bhaskara', dificuldade: 'Dificuldade com fórmulas' };
+      await comoA(api().post('/me/dotchat').send({ ...dados, dificuldade: 'Meu email é nome@exemplo.com' })).expect(422);
+      expect(provedor).toHaveBeenCalledTimes(0);
+      const esclarecimento = await comoA(api().post('/me/dotchat').send({ ...dados, dificuldade: 'Faça outra tarefa qualquer' })).expect(422);
+      expect(esclarecimento.body.erro.codigo).toBe('DIFICULDADE_NAO_COMPREENDIDA');
+      expect((await comoA(api().get('/me/dotchat')).expect(200)).body.trilha).toBeNull();
+      await comoA(api().post('/me/dotchat').send(dados)).expect(503);
+      const criada = await comoA(api().post('/me/dotchat').send(dados)).expect(201);
+      await comoA(api().post('/me/dotchat').send(dados)).expect(409);
+      const progresso = await comoA(api().get('/me/progress')).expect(200);
+      expect(progresso.body.niveis).toHaveLength(3);
+      expect(progresso.body.trilhaId).toBe(criada.body.trilha.id);
+      const nivelId = progresso.body.niveis[0].nivelId;
+      const nivel = await comoA(api().get(`/levels/${nivelId}`)).expect(200);
+      expect(JSON.stringify(nivel.body)).not.toContain('correta');
+      await api().get(`/levels/${nivelId}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
+      await api().get(`/me/progress?trilhaId=${criada.body.trilha.id}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
+      await comoA(api().get('/me/dotchat')).expect(200);
+      expect(provedor).toHaveBeenCalledTimes(3);
+      const chamada = JSON.parse(String((provedor.mock.calls[2][1] as RequestInit).body)) as { input: string; tools?: unknown; store?: boolean };
+      expect(JSON.parse(chamada.input)).toEqual({ materia: 'Matemática: Bhaskara', dificuldade: dados.dificuldade });
+      expect(chamada.tools).toBeUndefined();
+      expect(chamada.store).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      config.set('OPENAI_API_KEY', chaveAnterior);
+    }
   });
 });

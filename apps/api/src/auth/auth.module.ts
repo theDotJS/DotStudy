@@ -1,10 +1,15 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthController } from './auth.controller.js';
 import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
-import { EXPIRACAO_PADRAO } from './politica.js';
+import {
+  EXPIRACAO_PADRAO,
+  LOGIN_JANELA_MS,
+  LOGIN_TENTATIVAS_POR_JANELA,
+} from './politica.js';
 
 // Global: qualquer modulo usa o AuthGuard sem importar este modulo.
 @Global()
@@ -29,6 +34,11 @@ import { EXPIRACAO_PADRAO } from './politica.js';
         };
       },
     }),
+    // O limite so vale onde o ThrottlerGuard e aplicado: hoje, so no login (auth.controller.ts).
+    // A contagem fica na memoria da API e zera quando ela reinicia. Basta para uma instancia so.
+    ThrottlerModule.forRoot([
+      { ttl: LOGIN_JANELA_MS, limit: LOGIN_TENTATIVAS_POR_JANELA },
+    ]),
   ],
   controllers: [AuthController],
   providers: [AuthService, AuthGuard],

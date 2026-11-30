@@ -60,6 +60,16 @@
     color: #fff;
 }
 
+.texto pre {
+    overflow-x: auto;
+    white-space: pre;
+    padding: 16px;
+    margin-bottom: 1em;
+    background: #241b15;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
 .fontes {
     margin-top: 28px;
     padding: 16px 20px;
@@ -289,5 +299,16 @@
 
     .errouCentro {
         margin-left: 0;
+    }
+}
+
+/* Abaixo de ~820px o placar encosta no Voltar e a margem negativa o jogava por cima do botão. */
+@media (max-width: 900px) {
+    .acertou {
+        align-content: start;
+    }
+
+    .placar {
+        margin-top: 0;
     }
 }

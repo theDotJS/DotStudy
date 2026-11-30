@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **S0 · Criar o projeto de banco gratuito** — Supabase ou Neon. Guardar a string de conexão em local combinado, **nunca no repositório**.
+- [ ] **S0 · Criar o projeto de banco gratuito** — Supabase ou Neon. Guardar a string de conexão em local combinado, **nunca no repositório**. _Hoje o time usa Postgres local via `docker-compose.yml`. O banco hospedado anda junto com o deploy da API (S8 do ChecklistAPI)._
 - [ ] **S1 · Desenhar o modelo de dados** — Diagrama com as entidades e relações. Ponto de partida:
 
 ```
@@ -20,13 +20,13 @@ user_progress    id, user_id, level_id, status, pontuacao, concluido_em
 attempts         id, user_id, question_id, alternative_id, correta, criado_em
 ```
 
-- [ ] **S1 · Validar o modelo com Pedro e Gabriel** — Uma hora de conversa. Mudar tabela na semana 1 custa minutos; na semana 6 custa dias.
-- [ ] **S2 · Escrever o `schema.prisma`** — Traduzir o diagrama para o schema do Prisma, com tipos e relações.
-- [ ] **S2 · Rodar a primeira migration** — `prisma migrate dev`. **CRITÉRIO:** as tabelas aparecem no painel do banco.
+- [ ] **S1 · Validar o modelo com Pedro e Gabriel** — Uma hora de conversa. Mudar tabela na semana 1 custa minutos; na semana 6 custa dias. _O modelo já existe em apps/api/prisma/schema.prisma (nomes em português: usuarios, trilhas, niveis, fontes, questoes, alternativas, tentativas, conclusoes_nivel), mas o cabeçalho do arquivo ainda diz "RASCUNHO para validação do Fabiano". Falta o diagrama e a validação._
+- [x] **S2 · Escrever o `schema.prisma`** — Traduzir o diagrama para o schema do Prisma, com tipos e relações. _Feito no Corte 1 (20/09): apps/api/prisma/schema.prisma, cada tabela ligada a uma regra de docs/regras-de-negocio.md._
+- [x] **S2 · Rodar a primeira migration** — `prisma migrate dev`. **CRITÉRIO:** as tabelas aparecem no painel do banco. _Feito no Corte 1 (20/09): migration `20260920181947_inicial`. Quem clona aplica com `npm run db:migrate`._
 - [ ] **S2 · Definir a política de migrations** — Só uma pessoa gera migration por vez, e sempre avisa no grupo. Migration conflitante é um dos bugs mais chatos de desfazer.
-- [ ] **S3 · Criar índices nas chaves de busca** — `user_progress(user_id, level_id)` e `levels(track_id, ordem)`. Explicar no TCC por que índice acelera consulta.
+- [x] **S3 · Criar índices nas chaves de busca** — `user_progress(user_id, level_id)` e `levels(track_id, ordem)`. Explicar no TCC por que índice acelera consulta. _Feito no schema: `niveis(trilhaId, ordem)` e `conclusoes_nivel(usuarioId, nivelId)` são únicos (o Postgres cria índice para eles) e `tentativas(usuarioId, nivelId)` tem índice. Falta o texto para o TCC._
 - [x] **S4 · Escrever o script de seed** — Lê o JSON de conteúdo aprovado e insere no banco. Precisa ser rodável quantas vezes for preciso sem duplicar registro (`upsert`). _Feito em 01/11: `npm run db:seed` e `npm run db:seed:exemplo`. Ver docs/formato-do-conteudo.md, seção 3.1._
-- [ ] **S5 · Popular ambiente de desenvolvimento com dados falsos** — Usuários e progressos de mentira para o frontend testar sem depender de cadastro manual.
+- [ ] **S5 · Popular ambiente de desenvolvimento com dados falsos** — Usuários e progressos de mentira para o frontend testar sem depender de cadastro manual. _Metade feita: `npm run db:seed:exemplo` grava uma trilha falsa de 10 níveis. Usuários e progressos de mentira ainda não existem._
 - [ ] **S8 · Rotina de backup** — Exportar o banco antes de qualquer mudança grande. Uma pasta com o dump datado já resolve.
 - [ ] **S9 · Documentar o dicionário de dados** — Tabela por tabela, campo por campo, o que cada coisa significa. Vai direto para o anexo da monografia.
 

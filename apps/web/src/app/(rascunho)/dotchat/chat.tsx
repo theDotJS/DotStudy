@@ -1,88 +1,77 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
+import { api, apagarToken, ErroDaApi, lerToken } from "@/lib/api";
 import estilos from "./chat.module.css";
 
-// Fora do MVP: o DotChat não tem backend. Como no protótipo HTML, o gato responde uma
-// mensagem fixa depois de um instante, para mostrar o fluxo da conversa.
-const RESPOSTA_FIXA = "Meow! O DotChat ainda está em construção.";
-
-interface Mensagem {
-  id: number;
-  autor: "gato" | "pessoa";
-  texto: string;
-}
+type Trilha = { id: string; titulo: string };
+const materias = [["trovadorismo", "Português: Trovadorismo"], ["python", "Programação: Python básico"], ["bhaskara", "Matemática: Bhaskara"], ["revolucao_industrial", "História: Revolução Industrial"]];
 
 export function Chat() {
-  const [mensagens, setMensagens] = useState<Mensagem[]>([{ id: 0, autor: "gato", texto: "meow!" }]);
-  const [rascunho, setRascunho] = useState("");
-  const fimRef = useRef<HTMLDivElement>(null);
-  const proximoId = useRef(1);
-  const respostaPendente = useRef<number | null>(null);
+  const router = useRouter();
+  const [trilha, setTrilha] = useState<Trilha | null>(null);
+  const [materia, setMateria] = useState("");
+  const [etapa, setEtapa] = useState<"materia" | "dificuldade">("materia");
+  const [dificuldade, setDificuldade] = useState("");
+  const [carregando, setCarregando] = useState(true);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+  const [falhaInicial, setFalhaInicial] = useState(false);
 
   useEffect(() => {
-    fimRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [mensagens]);
+    if (!lerToken()) { router.replace("/login"); return; }
+    let ativo = true;
+    api<{ trilha: Trilha | null }>("/me/dotchat").then((resultado) => {
+      if (ativo) { setTrilha(resultado.trilha); setCarregando(false); }
+    }).catch((e: unknown) => {
+      if (!ativo) return;
+      if (e instanceof ErroDaApi && e.status === 401) { apagarToken(); router.replace("/login"); return; }
+      setErro("Não consegui carregar o DotChat. Atualize a página para tentar novamente."); setFalhaInicial(true); setCarregando(false);
+    });
+    return () => { ativo = false; };
+  }, [router]);
 
-  useEffect(() => () => {
-    if (respostaPendente.current !== null) window.clearTimeout(respostaPendente.current);
-  }, []);
-
-  function enviar(evento: FormEvent) {
+  async function enviar(evento: FormEvent) {
     evento.preventDefault();
-    const texto = rascunho.trim();
-    if (!texto) return;
-    setMensagens((atual) => [...atual, { id: proximoId.current++, autor: "pessoa", texto }]);
-    setRascunho("");
-    respostaPendente.current = window.setTimeout(() => {
-      setMensagens((atual) => [...atual, { id: proximoId.current++, autor: "gato", texto: RESPOSTA_FIXA }]);
-    }, 700);
+    if (enviando) return;
+    setErro(""); setEnviando(true);
+    try {
+      const resultado = await api<{ trilha: Trilha }>("/me/dotchat", { method: "POST", body: JSON.stringify({ materia, dificuldade }) });
+      setTrilha(resultado.trilha);
+    } catch (e) {
+      if (e instanceof ErroDaApi && e.status === 401) { apagarToken(); router.replace("/login"); return; }
+      if (e instanceof ErroDaApi && e.codigo === "TRILHA_EXISTENTE") { router.replace("/mapa"); return; }
+      setErro(e instanceof ErroDaApi ? e.message : "Não consegui criar sua trilha. Tente novamente.");
+    } finally { setEnviando(false); }
   }
 
-  return (
-    <div className={estilos.tela}>
-      <Image
-        className={estilos.gato}
-        src="/rascunho/gato-sentado.svg"
-        alt=""
-        width={336}
-        height={390}
-        unoptimized
-      />
-
-      <div className={estilos.conversa} role="log" aria-live="polite" aria-label="Conversa com o DotChat">
-        {mensagens.map((mensagem) => (
-          <p
-            key={mensagem.id}
-            className={`${estilos.balao} ${mensagem.autor === "gato" ? estilos.doGato : estilos.daPessoa}`}
-          >
-            {mensagem.texto}
-          </p>
-        ))}
-        <div ref={fimRef} />
-      </div>
-
-      <form className={estilos.entrada} onSubmit={enviar}>
-        <label htmlFor="duvida" className="sr-only">
-          Sua dúvida
-        </label>
-        <input
-          id="duvida"
-          type="text"
-          placeholder="Escreva AQUI sua dúvida"
-          autoComplete="off"
-          value={rascunho}
-          onChange={(evento) => setRascunho(evento.target.value)}
-        />
-        <Link href="/em-construcao" className={estilos.acao} aria-label="Anexar link">
-          <i className="fa-solid fa-link" aria-hidden="true" />
-        </Link>
-        <button type="submit" className={estilos.acao} aria-label="Enviar">
-          <i className="fa-regular fa-paper-plane" aria-hidden="true" />
-        </button>
-      </form>
+  return <div className={estilos.tela}>
+    <Image className={estilos.gato} src="/rascunho/gato-sentado.svg" alt="" width={336} height={390} unoptimized />
+    <div className={estilos.painel}>
+      {carregando ? <p role="status">Carregando...</p> : trilha ? <div className={estilos.bloco}>
+        <p>Sua trilha de {trilha.titulo} está pronta!</p><Link className={estilos.botao} href="/mapa">Ir para minha trilha</Link>
+      </div> : falhaInicial ? <p role="alert">{erro}</p> : etapa === "materia" ? <form className={estilos.bloco} onSubmit={(e) => { e.preventDefault(); if (materia) setEtapa("dificuldade"); }}>
+        <p className={estilos.fala}>Oi! Vamos montar uma trilha de estudos para você. Qual matéria você quer estudar?</p>
+        <p className={estilos.aviso}>Nesta demonstração, você poderá criar uma trilha em uma única matéria.</p>
+        <label htmlFor="materia">Escolha a matéria</label>
+        <select id="materia" value={materia} onChange={(e) => setMateria(e.target.value)} required>
+          <option value="">Escolha uma matéria</option>{materias.map(([valor, nome]) => <option key={valor} value={valor}>{nome}</option>)}
+        </select>
+        <button className={estilos.botao} type="submit">Continuar</button>
+      </form> : <form className={estilos.bloco} onSubmit={enviar}>
+        <p className={estilos.escolha}>Você escolheu: {materias.find(([valor]) => valor === materia)?.[1]}</p>
+        <p className={estilos.fala}>Entendi! Qual é a sua dificuldade nessa matéria?</p>
+        <label htmlFor="dificuldade">Conte ao Dot</label>
+        <textarea id="dificuldade" value={dificuldade} onChange={(e) => setDificuldade(e.target.value)} minLength={5} maxLength={500} required disabled={enviando} placeholder="Por exemplo: tenho dificuldade de decorar fórmulas." />
+        <p className={estilos.aviso}>Descreva só sua dificuldade na matéria. Sua resposta será enviada à OpenAI; não inclua dados pessoais, links ou chaves.</p>
+        <p className={estilos.aviso}>Há até três tentativas de geração, inclusive se o Dot pedir esclarecimentos.</p>
+        {erro && <p role="alert">{erro}</p>}
+        <button className={estilos.botao} disabled={enviando} type="submit">{enviando ? "Preparando sua trilha..." : "Criar minha trilha"}</button>
+        <button className={estilos.voltar} disabled={enviando} type="button" onClick={() => { setErro(""); setEtapa("materia"); }}>Trocar matéria</button>
+        {enviando && <p role="status">Pode levar um instante. Não feche esta página.</p>}
+      </form>}
     </div>
-  );
+  </div>;
 }

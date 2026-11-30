@@ -141,7 +141,7 @@ export function Nivel({ id }: { id: string }) {
         </div>
         {nivel.fontes.length > 0 && (
           <section className={estilos.fontes} aria-labelledby="titulo-fontes">
-            <h2 id="titulo-fontes">Fontes</h2>
+            <h2 id="titulo-fontes">Material de apoio</h2>
             <ul>
               {nivel.fontes.map((fonte) => (
                 <li key={fonte.url}>

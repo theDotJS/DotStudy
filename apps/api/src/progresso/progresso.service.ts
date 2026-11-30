@@ -20,7 +20,7 @@ export interface NivelComEstado {
 export class ProgressoService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // GET /me/progress. Sem trilhaId, usa a trilha mais antiga: no MVP so existe uma.
+  // GET /me/progress. Sem trilhaId, usa a trilha personalizada do usuario.
   async progresso(usuarioId: string, trilhaId?: string) {
     const trilha = trilhaId
       ? await this.prisma.trilha.findUnique({
@@ -28,11 +28,14 @@ export class ProgressoService {
           select: { id: true },
         })
       : await this.prisma.trilha.findFirst({
-          orderBy: { criadoEm: 'asc' },
+          where: { usuarioId },
           select: { id: true },
         });
     if (!trilha)
       throw new ErroApi(404, 'TRILHA_NAO_ENCONTRADA', 'Trilha não encontrada.');
+
+    const autorizada = await this.prisma.trilha.findFirst({ where: { id: trilha.id, OR: [{ usuarioId }, { usuarioId: null }] }, select: { id: true } });
+    if (!autorizada) throw new ErroApi(404, 'TRILHA_NAO_ENCONTRADA', 'Trilha não encontrada.');
 
     return {
       trilhaId: trilha.id,
@@ -81,6 +84,8 @@ export class ProgressoService {
     nivel: { id: string; trilhaId: string },
     banco: Banco = this.prisma,
   ) {
+    const trilha = await banco.trilha.findFirst({ where: { id: nivel.trilhaId, OR: [{ usuarioId }, { usuarioId: null }] }, select: { id: true } });
+    if (!trilha) throw new ErroApi(404, 'NIVEL_NAO_ENCONTRADO', 'Nível não encontrado.');
     const niveis = await this.estadosDaTrilha(usuarioId, nivel.trilhaId, banco);
     const estado = niveis.find((n) => n.nivelId === nivel.id)?.estado;
     if (estado === 'bloqueado') {

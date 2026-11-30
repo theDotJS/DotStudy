@@ -64,6 +64,7 @@ const ITENS_DO_MENU = [
   { href: "/provas", icone: "fa-regular fa-newspaper", rotulo: "Provas" },
   { href: "/em-construcao", icone: "fa-solid fa-clock-rotate-left", rotulo: "Histórico" },
   { href: "/configuracoes", icone: "fa-solid fa-gear", rotulo: "Configurações" },
+  { href: "/sair", icone: "fa-solid fa-right-from-bracket", rotulo: "Sair" },
 ];
 
 export function MenuLateral() {
