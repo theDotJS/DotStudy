@@ -43,7 +43,7 @@ Nada além disso foi alterado.
 
 | #   | Pendência                                                                                                                                                                                                 | Quem      |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| P1  | **Imagens não existem no repo do rascunho**, nem no histórico: `img.jpg` (fundo do login), `imagem-topo.png`, `userwhite.png`, `catbackground.png`, `gatoboné.jpg`, `DotSTUDY.png`. Hoje aparecem quebradas. | Designer  |
+| P1  | As imagens originais do rascunho não foram encontradas. A demo usa imagens disponíveis no projeto e uma cor de fundo no login como substitutos. | Designer  |
 | P2  | Layout com largura fixa em px (ex.: `.conteudo` com 1375px, `.perfil` com `margin-left: 450px`). Quebra em tela menor que ~1600px e no celular.                                                            | Frontend  |
 | P3  | HTML com tags fora do lugar: `<header>` e `<div class="chat">` antes do `<body>`, `<body>` duplicado no `library.html`, `</button>` solto no login, `<nav>` sem fechar no chat. O navegador corrige sozinho, mas o HTML final não pode sair assim. | Frontend  |
 | P4  | Campos sem `<label>`, botão do menu sem `aria-label`, imagens de conteúdo sem `alt` útil. Ver a checklist de acessibilidade.                                                                              | Frontend  |
