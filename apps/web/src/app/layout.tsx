@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-br" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}{process.env.NEXT_PUBLIC_DEMO === "true" && <div style={{position:"fixed",bottom:8,right:8,zIndex:9999,background:"#33261e",color:"#fff",padding:"6px 10px",borderRadius:6,fontSize:12}}>Demonstração · dados de exemplo</div>}</body>
     </html>
   );
 }

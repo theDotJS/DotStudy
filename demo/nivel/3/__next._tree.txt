@@ -1,0 +1,4 @@
+:HL["/DotStudy/demo/_next/static/css/7dacd9f521fbc5d8.css","style"]
+:HL["/DotStudy/demo/_next/static/css/47132e1e525a1032.css","style"]
+:HL["/DotStudy/demo/_next/static/css/e30da977540fed00.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(rascunho)","param":null,"prefetchHints":4192,"slots":{"children":{"name":"nivel","param":null,"prefetchHints":4192,"slots":{"children":{"name":"id","param":{"type":"d","key":"3","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"lg2fPBbgfTwJUGk355j9k"}

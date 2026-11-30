@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Nível · DotStudy",
 };
 
+export function generateStaticParams() {
+  return ["1", "2", "3"].map((id) => ({ id }));
+}
+
 export default async function Page({ params }: PageProps<"/nivel/[id]">) {
   const { id } = await params;
   return <Nivel id={id} />;

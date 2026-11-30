@@ -48,9 +48,9 @@ export function Casca({ children }: { children: ReactNode }) {
           <span />
         </button>
         <Link href="/mapa" className={estilos.logo} aria-label="DotStudy, ir para o mapa">
-          <Image src="/rascunho/logo.svg" alt="" width={742} height={172} unoptimized priority />
+          <Image src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/logo.svg`} alt="" width={742} height={172} unoptimized priority />
         </Link>
-        <Image className={estilos.gatoTopo} src="/rascunho/gato-topo.svg" alt="" width={295} height={128} unoptimized />
+        <Image className={estilos.gatoTopo} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-topo.svg`} alt="" width={295} height={128} unoptimized />
       </header>
 
       <nav

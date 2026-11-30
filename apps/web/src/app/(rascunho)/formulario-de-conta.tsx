@@ -75,7 +75,7 @@ export function FormularioDeConta({ modo }: Props) {
   // Quem já entrou não precisa ver o formulário. Se o token estiver vencido, o mapa recebe 401,
   // apaga o token e manda de volta para cá, então não há laço.
   useEffect(() => {
-    if (lerToken()) router.replace("/mapa");
+    if (process.env.NEXT_PUBLIC_DEMO !== "true" && lerToken()) router.replace("/mapa");
   }, [router]);
 
   async function enviar(evento: FormEvent<HTMLFormElement>) {
@@ -105,7 +105,7 @@ export function FormularioDeConta({ modo }: Props) {
 
   return (
     <div className={estilos.tela}>
-      <Image className={estilos.gato} src="/rascunho/gato-sentado.svg" alt="" width={336} height={390} unoptimized />
+      <Image className={estilos.gato} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-sentado.svg`} alt="" width={336} height={390} unoptimized />
 
       <form className={estilos.formulario} onSubmit={enviar}>
         <h1 className={`${base.tituloGrande} ${estilos.titulo}`}>
@@ -156,10 +156,10 @@ export function FormularioDeConta({ modo }: Props) {
             <p className={estilos.ou}>OU LOGIN COM:</p>
             <div className={estilos.redes}>
               <Link href="/em-construcao" aria-label="Entrar com Facebook">
-                <Image src="/rascunho/facebook.svg" alt="" width={64} height={64} unoptimized />
+                <Image src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/facebook.svg`} alt="" width={64} height={64} unoptimized />
               </Link>
               <Link href="/em-construcao" aria-label="Entrar com Google">
-                <Image className={estilos.google} src="/rascunho/google.jpg" alt="" width={64} height={64} />
+                <Image className={estilos.google} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/google.jpg`} alt="" width={64} height={64} />
               </Link>
             </div>
             <p className={estilos.troca}>

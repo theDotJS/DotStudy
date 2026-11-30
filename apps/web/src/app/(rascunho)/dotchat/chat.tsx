@@ -48,8 +48,9 @@ export function Chat() {
   }
 
   return <div className={estilos.tela}>
-    <Image className={estilos.gato} src="/rascunho/gato-sentado.svg" alt="" width={336} height={390} unoptimized />
+    <Image className={estilos.gato} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-sentado.svg`} alt="" width={336} height={390} unoptimized />
     <div className={estilos.painel}>
+      {process.env.NEXT_PUBLIC_DEMO === "true" && <p className={estilos.aviso}>Demonstração: respostas simuladas, sem conexão com IA.</p>}
       {carregando ? <p role="status">Carregando...</p> : trilha ? <div className={estilos.bloco}>
         <p>Sua trilha de {trilha.titulo} está pronta!</p><Link className={estilos.botao} href="/mapa">Ir para minha trilha</Link>
       </div> : falhaInicial ? <p role="alert">{erro}</p> : etapa === "materia" ? <form className={estilos.bloco} onSubmit={(e) => { e.preventDefault(); if (materia) setEtapa("dificuldade"); }}>
@@ -65,7 +66,7 @@ export function Chat() {
         <p className={estilos.fala}>Entendi! Qual é a sua dificuldade nessa matéria?</p>
         <label htmlFor="dificuldade">Conte ao Dot</label>
         <textarea id="dificuldade" value={dificuldade} onChange={(e) => setDificuldade(e.target.value)} minLength={5} maxLength={500} required disabled={enviando} placeholder="Por exemplo: tenho dificuldade de decorar fórmulas." />
-        <p className={estilos.aviso}>Descreva só sua dificuldade na matéria. Sua resposta será enviada à OpenAI; não inclua dados pessoais, links ou chaves.</p>
+        <p className={estilos.aviso}>Descreva só sua dificuldade na matéria. {process.env.NEXT_PUBLIC_DEMO === "true" ? "Esta demonstração não envia sua resposta." : "Sua resposta será enviada à OpenAI; não inclua dados pessoais, links ou chaves."}</p>
         <p className={estilos.aviso}>Há até três tentativas de geração, inclusive se o Dot pedir esclarecimentos.</p>
         {erro && <p role="alert">{erro}</p>}
         <button className={estilos.botao} disabled={enviando} type="submit">{enviando ? "Preparando sua trilha..." : "Criar minha trilha"}</button>

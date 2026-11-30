@@ -3,11 +3,14 @@
 // Onde o token fica (decisão C1 do contrato) mora só neste arquivo: trocar localStorage por cookie
 // custa mexer aqui, e em nenhuma tela.
 
+import { respostaDemo } from "./demo";
+
 const URL_DA_API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3333";
 const CHAVE_DO_TOKEN = "dotstudy.token";
 
 // localStorage pode lançar erro (aba anônima, armazenamento bloqueado). Sem token, a tela manda para o login.
 export function lerToken(): string | null {
+  if (process.env.NEXT_PUBLIC_DEMO === "true") return "sessao-demonstracao";
   try {
     return localStorage.getItem(CHAVE_DO_TOKEN);
   } catch {
@@ -58,6 +61,7 @@ export function salvarSessao(sessao: RespostaDeSessao): void {
 
 // Devolve o texto cru (estável entre chamadas) para servir de snapshot do useSyncExternalStore.
 export function lerUsuarioSalvo(): string | null {
+  if (process.env.NEXT_PUBLIC_DEMO === "true") return JSON.stringify({ id: "demo", nome: "Granola", email: "exemplo@dotstudy.local" });
   try {
     return localStorage.getItem(CHAVE_DO_USUARIO);
   } catch {
@@ -83,6 +87,7 @@ interface CorpoDeErro {
 }
 
 export async function api<T>(caminho: string, opcoes: RequestInit = {}): Promise<T> {
+  if (process.env.NEXT_PUBLIC_DEMO === "true") return respostaDemo(caminho, opcoes) as T;
   const cabecalhos = new Headers(opcoes.headers);
   if (opcoes.body) cabecalhos.set("Content-Type", "application/json");
 

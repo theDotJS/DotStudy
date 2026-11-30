@@ -172,7 +172,7 @@ export function Nivel({ id }: { id: string }) {
     const questao = nivel.questoes[etapa.indice];
     return (
       <div className={estilos.questao}>
-        <Image className={estilos.gatoEspiando} src="/rascunho/gato-espiando.svg" alt="" width={552} height={268} unoptimized />
+        <Image className={estilos.gatoEspiando} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-espiando.svg`} alt="" width={552} height={268} unoptimized />
         <p className={estilos.contador}>
           Questão: {etapa.indice + 1}/{nivel.questoes.length}
         </p>
@@ -207,7 +207,7 @@ export function Nivel({ id }: { id: string }) {
         <h1 className={estilos.placar}>{placar}</h1>
         <Image
           className={estilos.gatoComemorando}
-          src="/rascunho/gato-comemorando.svg"
+          src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-comemorando.svg`}
           loading="eager"
           alt="Gato preto comemorando de braços para cima"
           width={438}
@@ -219,7 +219,7 @@ export function Nivel({ id }: { id: string }) {
           className={estilos.proxima}
           aria-label={resultado.proximoNivelLiberado ? "Próximo nível" : "Voltar ao mapa"}
         >
-          <Image src="/rascunho/seta-proxima.svg" alt="" width={240} height={104} unoptimized />
+          <Image src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/seta-proxima.svg`} alt="" width={240} height={104} unoptimized />
         </Link>
       </div>
     );
@@ -227,10 +227,10 @@ export function Nivel({ id }: { id: string }) {
 
   return (
     <div className={estilos.errou}>
-      <Image className={estilos.gatoChorando} src="/rascunho/gato-chorando.svg" alt="" width={424} height={492} unoptimized loading="eager" />
+      <Image className={estilos.gatoChorando} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-chorando.svg`} alt="" width={424} height={492} unoptimized loading="eager" />
       <div className={estilos.errouCentro}>
         <h1 className="sr-only">Buuuu! Errou!</h1>
-        <Image className={estilos.errouTitulo} src="/rascunho/errou.svg" alt="" width={668} height={444} unoptimized loading="eager" />
+        <Image className={estilos.errouTitulo} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/errou.svg`} alt="" width={668} height={444} unoptimized loading="eager" />
         <p className={estilos.placarErrou}>
           {placar} Precisa de {resultado.notaDeCorte}% para passar. Tente de novo quando quiser.
         </p>

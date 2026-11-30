@@ -13,7 +13,7 @@ export default function Page() {
       <h1 className="sr-only">Esta parte do DotStudy ainda está em construção</h1>
       <Image
         className={estilos.obras}
-        src="/rascunho/obras.svg"
+        src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/obras.svg`}
         alt="Gatos de capacete pintando e serrando ao lado de uma placa de obra"
         width={1202}
         height={584}

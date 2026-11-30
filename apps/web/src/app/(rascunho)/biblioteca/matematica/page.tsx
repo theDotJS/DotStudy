@@ -17,7 +17,7 @@ export default function Page() {
       <h1 className={`${base.tituloGrande} ${estilos.titulo}`}>Apostila de Matemática</h1>
       <Image
         className={estilos.capa}
-        src="/rascunho/apostila-matematica.png"
+        src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/apostila-matematica.png`}
         alt="Capa da Apostila de Matemática, 1º e 2º anos, alinhada à BNCC"
         width={387}
         height={516}

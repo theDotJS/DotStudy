@@ -52,7 +52,7 @@ export function Perfil() {
       <section className={estilos.cabecalho}>
         <Image
           className={estilos.foto}
-          src="/rascunho/foto-perfil.jpg"
+          src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/foto-perfil.jpg`}
           alt="Foto de perfil"
           width={182}
           height={182}
@@ -84,7 +84,7 @@ export function Perfil() {
             <span className={`${base.tituloGrande} ${estilos.nomeDaApostila}`}>Apostila de Matemática</span>
             <Image
               className={estilos.capa}
-              src="/rascunho/apostila-matematica.png"
+              src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/apostila-matematica.png`}
               alt="Capa da Apostila de Matemática"
               width={162}
               height={216}
