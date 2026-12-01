@@ -37,7 +37,7 @@ O mapa da trilha segue o mapa atual (`apps/web/src/app/mapa`): níveis com orelh
 
 ## Como as telas são geradas
 
-As telas foram desenhadas no canvas de Design do Claude. Os arquivos-fonte estão em `fonte-canvas/` (formato `.dc.html`).
+As telas foram desenhadas numa ferramenta de design em canvas. Os arquivos-fonte estão em `fonte-canvas/` (formato `.dc.html`).
 
 O `fonte-canvas/converter.mjs` transforma esses arquivos em HTML comum. Ele:
 - troca as imagens hospedadas no canvas pelas de `apps/web/public/rascunho/`;

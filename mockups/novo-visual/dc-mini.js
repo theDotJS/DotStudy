@@ -1,5 +1,5 @@
 // Runtime mínimo para as telas interativas do mockup (quiz, mapa da trilha, notificações).
-// As telas foram desenhadas no canvas de Design do Claude, num formato com marcações
+// As telas foram desenhadas numa ferramenta de design em canvas, num formato com marcações
 // {{valor}}, <sc-for> (repetição) e <sc-if> (condição). Este arquivo interpreta essas
 // marcações no navegador, sem dependências, para o HTML abrir direto no GitHub Pages.
 // Não é código do app: serve só para revisar o mockup.
