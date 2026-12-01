@@ -9,8 +9,8 @@
     --creme: #f5f2eb;
     --texto-pilula: #b9aa9b;
     --texto-apagado: #8f7d6e;
-    --altura-topo: clamp(72px, 11.4vw, 156px);
-    --margem-moldura: clamp(10px, 5.6vw, 76px);
+    --altura-topo: clamp(72px, 8.2vw, 104px);
+    --margem-moldura: clamp(10px, 4.4vw, 56px);
 
     flex: 1;
     min-height: 100vh;
@@ -60,7 +60,7 @@
 
 .logo {
     display: block;
-    width: clamp(170px, 54vw, 742px);
+    width: clamp(170px, 30vw, 380px);
     align-self: start;
 }
 
@@ -72,7 +72,7 @@
 
 .gatoTopo {
     justify-self: end;
-    width: clamp(64px, 21vw, 290px);
+    width: clamp(64px, 12vw, 150px);
     height: auto;
 }
 
@@ -135,100 +135,14 @@
 
 .moldura {
     position: relative;
-    margin: clamp(20px, 4vw, 56px) var(--margem-moldura) 0;
-    min-height: calc(100vh - var(--altura-topo) - clamp(20px, 4vw, 56px));
-    padding: 8px clamp(14px, 6vw, 96px) 64px;
+    margin: clamp(16px, 2.2vw, 28px) var(--margem-moldura) 0;
+    min-height: calc(100vh - var(--altura-topo) - clamp(16px, 2.2vw, 28px));
+    padding: 8px clamp(14px, 4.4vw, 56px) 48px;
     border-left: 3px solid #fff;
     border-right: 3px solid #fff;
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 700;
-}
-
-/* ---------- Peças que se repetem entre as telas ---------- */
-
-.tituloPequeno {
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 700;
-    font-size: clamp(26px, 2.9vw, 40px);
-    color: var(--texto-apagado);
-    margin-bottom: clamp(16px, 3vw, 40px);
-}
-
-.tituloGrande {
-    font-family: "Ultra", serif;
+    box-sizing: border-box;
+    font-family: "Saira", sans-serif;
     font-weight: 400;
-    color: #fff;
-    line-height: 1.1;
-}
-
-/* Pílula marrom com degradê que some à esquerda: o botão padrão do rascunho. */
-.pilula {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6em;
-    min-height: 2.6em;
-    padding: 0.25em 1.2em;
-    border: none;
-    border-radius: 0 999px 999px 0;
-    background: linear-gradient(90deg, rgba(52, 39, 29, 0) 0%, #5f4b3d 45%, #8b7563 100%);
-    color: var(--texto-pilula);
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 700;
-    font-size: clamp(28px, 3.5vw, 50px);
-    line-height: 1.1;
-    text-align: center;
-    text-decoration: none;
-    transition: filter 0.15s ease, transform 0.1s ease;
-}
-
-.pilula:hover {
-    filter: brightness(1.18);
-}
-
-.pilula:active {
-    transform: translateY(2px);
-}
-
-.pilula:focus-visible,
-.botaoAmarelo:focus-visible {
-    outline: 3px solid var(--amarelo);
-    outline-offset: 3px;
-}
-
-.botaoAmarelo {
-    border: none;
-    border-radius: 999px;
-    background-color: var(--amarelo);
-    color: #fff;
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 700;
-    font-size: clamp(24px, 2.4vw, 32px);
-    padding: 0.15em 2.2em;
-    transition: filter 0.15s ease;
-}
-
-.botaoAmarelo:hover {
-    filter: brightness(1.06);
-}
-
-.botaoAmarelo:disabled {
-    filter: grayscale(0.5);
-    cursor: wait;
-}
-
-.barra {
-    height: 1em;
-    border-radius: 999px;
-    background-color: var(--taupe);
-    overflow: hidden;
-}
-
-.barraCheia {
-    height: 100%;
-    min-width: 1em;
-    border-radius: 999px;
-    background-color: var(--amarelo);
 }
 
 @media (max-width: 700px) {

@@ -1,0 +1,36 @@
+.areas {
+    margin-top: 8px;
+}
+
+.area {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    min-height: 300px;
+    padding: 0 64px 0 88px;
+    color: #fff;
+}
+
+.area b {
+    font-size: 80px;
+    line-height: 1;
+    color: #e2d6ca;
+}
+
+.materias {
+    font-family: "Saira", sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+@media (max-width: 560px) {
+    .area {
+        min-height: 180px;
+        padding: 0 32px 0 48px;
+    }
+
+    .area b {
+        font-size: 56px;
+    }
+}

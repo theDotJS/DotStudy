@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import pilulas from "../pilulas.module.css";
-import base from "../rascunho.module.css";
+import estilos from "../telas.module.css";
 
 export const metadata: Metadata = {
   title: "Biblioteca · DotStudy",
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
 // Fora do MVP: navegação do rascunho. Só Matemática tem tela (a apostila).
 const MATERIAS = [
   { nome: "Português", href: "/em-construcao" },
-  { nome: "Matemática", href: "/biblioteca/matematica" },
+  { nome: "Matemática", href: "/biblioteca/matematica", detalhe: "Apostila · 57%" },
   { nome: "História", href: "/em-construcao" },
   { nome: "Geografia", href: "/em-construcao" },
   { nome: "Biologia", href: "/em-construcao" },
@@ -22,11 +21,16 @@ const MATERIAS = [
 export default function Page() {
   return (
     <>
-      <h1 className={base.tituloPequeno}>Biblioteca</h1>
-      <div className={pilulas.grade}>
+      <h1 className={`ds-tp ${estilos.tituloDaTela}`}>Biblioteca</h1>
+      <div className={estilos.grade4}>
         {MATERIAS.map((materia) => (
-          <Link key={materia.nome} href={materia.href} className={`${base.pilula} ${pilulas.alta}`}>
+          <Link
+            key={materia.nome}
+            href={materia.href}
+            className={`ds-pil ${estilos.pilulaAlta} ${materia.detalhe ? estilos.destaque : ""}`}
+          >
             {materia.nome}
+            <small>{materia.detalhe ?? "Em breve"}</small>
           </Link>
         ))}
       </div>

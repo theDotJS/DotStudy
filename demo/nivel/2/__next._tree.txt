@@ -1,4 +1,6 @@
-:HL["/DotStudy/demo/_next/static/css/7dacd9f521fbc5d8.css","style"]
-:HL["/DotStudy/demo/_next/static/css/47132e1e525a1032.css","style"]
-:HL["/DotStudy/demo/_next/static/css/e30da977540fed00.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(rascunho)","param":null,"prefetchHints":4192,"slots":{"children":{"name":"nivel","param":null,"prefetchHints":4192,"slots":{"children":{"name":"id","param":{"type":"d","key":"2","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"lg2fPBbgfTwJUGk355j9k"}
+:HL["/DotStudy/demo/_next/static/chunks/2wdm155w8ovfq.css","style"]
+:HL["/DotStudy/demo/_next/static/chunks/07jxrrbifjdrr.css","style"]
+:HL["/DotStudy/demo/_next/static/chunks/23a9tlrdf15gg.css","style"]
+:HC["/",""]
+:HL["/DotStudy/demo/_next/static/chunks/31davdxkvqqd1.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(rascunho)","param":null,"prefetchHints":4192,"slots":{"children":{"name":"nivel","param":null,"prefetchHints":4192,"slots":{"children":{"name":"id","param":{"type":"d","key":"2","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"5Xs3mKkO0VBNX6LYTzhfo"}
