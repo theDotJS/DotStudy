@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+// Fontes e ícones vêm do node_modules, não de CDN: o projeto precisa compilar e abrir offline.
+import "@fontsource/amatic-sc/400.css";
+import "@fontsource/amatic-sc/700.css";
+import "@fontsource/saira/400.css";
+import "@fontsource/saira/500.css";
+import "@fontsource/saira/600.css";
+import "@fontsource/saira/700.css";
+import "@fontsource/ultra/400.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
-
-// Sem next/font/google de proposito: aquilo baixa a fonte da internet no build.
-// O projeto precisa compilar offline, na maquina de qualquer pessoa do time.
-// A fonte definitiva entra quando a Lana fechar a tipografia (tarefa S2).
+import "./visual.css";
 
 export const metadata: Metadata = {
   title: "DotStudy",
-  description: "Plataforma de estudos com progressao por niveis. TCC.",
+  description: "Saiba o que estudar hoje. Trilhas curtas por nível, montadas a partir da sua dificuldade.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

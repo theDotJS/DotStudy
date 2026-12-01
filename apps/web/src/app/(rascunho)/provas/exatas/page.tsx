@@ -6,10 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <h1 className="sr-only">Provas de Exatas</h1>
-      <Assuntos />
-    </>
-  );
+  return <Assuntos />;
 }

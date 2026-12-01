@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import base from "../../rascunho.module.css";
 import estilos from "./notificacoes.module.css";
 
 // Fora do MVP: a API não tem notificação. As chaves mudam só na tela e não são salvas.
@@ -18,7 +17,7 @@ export function Chaves() {
       {OPCOES.map((opcao) => {
         const ligada = ligadas[opcao.id] ?? false;
         return (
-          <div key={opcao.id} className={`${base.pilula} ${estilos.linha}`}>
+          <div key={opcao.id} className={`ds-pil ${estilos.linha}`}>
             <span id={`rotulo-${opcao.id}`}>{opcao.rotulo}</span>
             <button
               type="button"

@@ -1,0 +1,397 @@
+.pagina {
+    flex: 1;
+    background: var(--ds-fundo);
+    color: var(--ds-texto);
+    font-family: "Saira", sans-serif;
+}
+
+.wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+/* ---------- Topo ---------- */
+
+.topo {
+    background: var(--ds-taupe);
+}
+
+.topo .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 96px;
+}
+
+.logo {
+    width: clamp(170px, 22vw, 280px);
+    height: auto;
+    display: block;
+}
+
+.nav {
+    display: flex;
+    gap: 26px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav a {
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+    font-size: 28px;
+    color: #fff;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav a:hover {
+    color: var(--ds-fundo);
+}
+
+.entrar {
+    padding: 0 18px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding-top: 64px;
+    padding-bottom: 72px;
+}
+
+.heroTexto {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-left: 3px solid #fff;
+    padding-left: 24px;
+}
+
+.heroTitulo {
+    font-size: clamp(46px, 7vw, 92px);
+    line-height: 1.05;
+}
+
+.heroTitulo span {
+    color: var(--ds-amarelo);
+}
+
+.heroSub {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 30em;
+}
+
+.acoes {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.linkGrande {
+    font-size: 30px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.heroArte {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.circulo {
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ds-taupe);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.circulo img {
+    width: 62%;
+    height: auto;
+    margin-bottom: 6%;
+}
+
+/* ---------- Seções ---------- */
+
+.tituloSecao {
+    font-size: clamp(34px, 4.5vw, 60px);
+}
+
+.cabecalhoSecao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.faixaEscura {
+    background: var(--ds-fundo-escuro);
+    padding: 72px 0;
+}
+
+.faixaEscura .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.previa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.recomendacao {
+    flex: 1.4 1 340px;
+    min-width: 0;
+    background: var(--ds-amarelo);
+    color: var(--ds-fundo);
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recomendacao > span:first-child {
+    font-size: 30px;
+}
+
+.recomendacao h3 {
+    font-size: clamp(30px, 3.5vw, 44px);
+    color: var(--ds-fundo);
+}
+
+.recomendacao p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 30em;
+}
+
+.recomendacaoOrdem {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.botaoEscuro {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background: var(--ds-fundo);
+    color: var(--ds-amarelo);
+    font-size: 30px;
+    text-decoration: none;
+}
+
+.botaoEscuro:hover {
+    color: var(--ds-amarelo-claro);
+}
+
+.trilha {
+    flex: 1 1 280px;
+    min-width: 0;
+    background: var(--ds-fundo-elevado);
+    border: 1.5px solid var(--ds-borda);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.trilha > span {
+    font-size: 32px;
+}
+
+.trilha ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.trilha li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.trilha li b {
+    display: block;
+}
+
+.trilha li small {
+    font-size: 13px;
+}
+
+.bolaFeita,
+.bolaAtual {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    font-family: "Ultra", serif;
+    box-sizing: border-box;
+}
+
+.bolaFeita {
+    background: var(--ds-amarelo);
+    color: var(--ds-fundo);
+}
+
+.bolaAtual {
+    border: 3px solid #fff;
+}
+
+.hoje {
+    color: var(--ds-amarelo);
+}
+
+.como {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.passo {
+    background: var(--ds-fundo-elevado);
+    border: 1.5px solid var(--ds-borda);
+    border-radius: 20px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.passo h3 {
+    margin: 0;
+    font-size: 34px;
+}
+
+.passo p {
+    margin: 0;
+    line-height: 1.55;
+}
+
+.numero {
+    font-size: 44px;
+    color: var(--ds-amarelo);
+}
+
+.regra {
+    margin: 0;
+    font-size: 15px;
+}
+
+.faixaTaupe {
+    background: var(--ds-taupe);
+    padding-top: 64px;
+}
+
+.dotchat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-end;
+}
+
+.dotchatTexto {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 56px;
+}
+
+.dotchatTexto p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ds-fundo-escuro);
+    max-width: 28em;
+}
+
+.gatoEspiando {
+    flex: 1 1 300px;
+    width: min(100%, 380px);
+    max-width: 380px;
+    height: auto;
+    display: block;
+}
+
+.final {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+}
+
+.final h2 {
+    max-width: 13em;
+}
+
+.rodape {
+    border-top: 3px solid #fff;
+}
+
+.rodape .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 22px;
+    padding-bottom: 30px;
+    font-size: 14px;
+}
