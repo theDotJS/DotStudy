@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Notificações (desktop)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&amp;family=Saira:wght@400;600&amp;family=Ultra&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#fcc626}a:hover{color:#ffe07a}
+.tp{font-family:'Amatic SC',cursive;font-weight:700;font-size:32px;color:#a39080;margin:0}
+.top{height:104px;background:#b49883;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 64px;flex:none}
+.mb{justify-self:start;display:flex;gap:7px;align-items:center;min-width:48px;min-height:48px;padding:0 10px;box-sizing:border-box;border-radius:8px}
+.mb span{width:5px;height:36px;background:#fff;border-radius:2px}
+.row{display:flex;align-items:center;gap:18px;min-height:100px;padding:0 32px 0 56px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(52,39,29,0) 0%,#5f4b3d 45%,#8b7563 100%)}
+.row b{flex:1;font-family:'Amatic SC',cursive;font-weight:700;font-size:50px;color:#fff}
+.sw{width:72px;height:40px;border-radius:999px;border:0;padding:4px;display:flex;cursor:pointer;flex:none;box-sizing:border-box}
+.knob{width:32px;height:32px;border-radius:50%;background:#fff}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;box-sizing:border-box;background:#34271d;font-family:'Saira',sans-serif;color:#fff;display:flex;flex-direction:column">
+<header class="top"><a class="mb" href="MenuD.dc.html" aria-label="Abrir o menu"><span></span><span></span><span></span></a><a href="HojeD.dc.html" aria-label="DotStudy, ir para Hoje" style="align-self:start"><img src="/_blob/861f05122f406e54f47fd98fb7606217" alt="" style="width:380px;height:auto;display:block"></a><img src="/_blob/35c41f786c7b5b0f41965ecab66bbfc9" alt="" style="justify-self:end;width:150px;height:auto"></header>
+<main style="flex:1;margin:28px 56px 0;border-left:3px solid #fff;border-right:3px solid #fff;padding:0 240px 32px 0;display:flex;flex-direction:column;gap:22px">
+<div style="padding-left:56px">
+<a href="ConfiguracoesD.dc.html" class="tp" style="text-decoration:none;min-height:40px;display:flex;align-items:center">‹ Configuração</a>
+<h1 class="tp" style="font-size:52px;color:#fff">Notificação</h1>
+</div>
+<div class="row"><b id="r-email">por email</b><button type="button" class="sw" role="switch" aria-labelledby="r-email" aria-checked="{{emailAria}}" style="{{emailBg}}" onClick="{{toggleEmail}}"><span class="knob"></span></button></div>
+<div class="row"><b id="r-lemb">lembretes</b><button type="button" class="sw" role="switch" aria-labelledby="r-lemb" aria-checked="{{lembAria}}" style="{{lembBg}}" onClick="{{toggleLemb}}"><span class="knob"></span></button></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { email: true, lemb: false }; }
+renderVals() {
+const bg = (on) => on ? 'background:#fcc626;justify-content:flex-end' : 'background:#34271d;justify-content:flex-start';
+return {
+emailAria: this.state.email ? 'true' : 'false',
+lembAria: this.state.lemb ? 'true' : 'false',
+emailBg: bg(this.state.email),
+lembBg: bg(this.state.lemb),
+toggleEmail: () => this.setState({ email: !this.state.email }),
+toggleLemb: () => this.setState({ lemb: !this.state.lemb })
+};
+}
+}
+</script>
+</body>
+</html>

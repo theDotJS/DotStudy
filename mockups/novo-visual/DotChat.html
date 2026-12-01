@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotChat · Mockup DotStudy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&amp;family=Saira:wght@400;600&amp;family=Ultra&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#fcc626}a:hover{color:#ffe07a}
+.u{font-family:'Ultra',Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:#fff}
+.mu{color:#c9bcae}
+.top{height:76px;background:#b49883;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;flex:none}
+.mb{justify-self:start;display:flex;gap:5px;align-items:center;min-width:44px;min-height:44px;padding:0 8px;box-sizing:border-box;border-radius:8px}
+.mb span{width:4px;height:26px;background:#fff;border-radius:2px}
+.dot{align-self:flex-start;max-width:84%;background:#f5f2eb;color:#34271d;padding:11px 14px;border-radius:18px 18px 18px 4px;font-size:14.5px;line-height:1.45}
+.eu{align-self:flex-end;max-width:84%;background:#5f4b3d;color:#fff;padding:11px 14px;border-radius:18px 18px 4px 18px;font-size:14.5px;line-height:1.45}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #b49883;background:transparent;color:#fff;font-family:'Amatic SC',cursive;font-weight:700;font-size:24px}
+.chip.on{background:#fcc626;border-color:#fcc626;color:#34271d}
+</style>
+<style>
+html{background:#1b130e}
+.mk-moldura{display:flex;justify-content:center}
+.mk-voltar{position:fixed;right:10px;bottom:10px;z-index:99;background:rgba(0,0,0,0.6);color:#fff;font:600 12px 'Saira',sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none}
+.mk-voltar:hover{color:#fcc626}
+</style>
+</head>
+<body>
+<div class="mk-moldura">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#34271d;font-family:'Saira',sans-serif;color:#fff;display:flex;flex-direction:column">
+<header class="top"><a class="mb" href="Menu.html" aria-label="Abrir o menu"><span></span><span></span><span></span></a><a href="Hoje.html" aria-label="DotStudy, ir para Hoje" style="align-self:start"><img src="../../apps/web/public/rascunho/logo.svg" alt="" style="width:170px;height:auto;display:block"></a><img src="../../apps/web/public/rascunho/gato-topo.svg" alt="" style="justify-self:end;width:66px;height:auto"></header>
+<main style="flex:1;min-height:0;margin:14px 12px 0;border-left:3px solid #fff;border-right:3px solid #fff;padding:0 12px 10px;overflow:hidden;display:flex;flex-direction:column;gap:9px">
+<h1 class="u" style="font-size:28px">DotChat</h1>
+<div class="dot">Oi! Vamos montar uma trilha de estudos para você. Qual matéria você quer estudar?</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="chip">Matemática</button><button type="button" class="chip on">Programação</button><button type="button" class="chip">Biologia</button></div>
+<div class="eu">Programação</div>
+<div class="dot">Entendi! Qual é a sua dificuldade nessa matéria?</div>
+<div class="eu">Não entendo quando usar for e quando usar while.</div>
+<div class="dot" style="display:flex;flex-direction:column;gap:8px;max-width:92%">
+<span>Pronto. Montei esta trilha para você:</span>
+<div style="background:#fcc626;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4"><b style="display:block;font-size:14.5px">Python básico</b>1. Primeiros passos · 2. Entrada, conversão e decisões · 3. Repetições e funções</div>
+<a href="Hoje.html" style="display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#34271d;color:#fcc626;font-family:'Amatic SC',cursive;font-weight:700;font-size:26px;text-decoration:none">Ir para minha trilha</a>
+</div>
+</main>
+<form style="margin:0 12px;border-left:3px solid #fff;border-right:3px solid #fff;padding:8px 12px 22px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;align-items:center">
+<label style="flex:1;display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mensagem para o Dot</span><input type="text" placeholder="Conte ao Dot" style="flex:1;min-width:0;min-height:48px;border:0;border-radius:0 999px 999px 0;padding:0 16px;font-family:inherit;font-size:15px;background:#f5f2eb;color:#34271d"></label>
+<button type="button" aria-label="Enviar" style="width:48px;height:48px;border-radius:50%;border:0;background:#fcc626;color:#34271d;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+</div>
+<span class="mu" style="font-size:11.5px;line-height:1.35">Sua resposta é enviada a um serviço de IA. Não inclua dados pessoais, links ou chaves.</span>
+</form>
+</div>
+</div>
+<a class="mk-voltar" href="index.html">Todas as telas</a>
+</body>
+</html>
