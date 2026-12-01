@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ErroDaApi, api, apagarToken, lerToken } from "@/lib/api";
-import { imagem } from "@/lib/caminho";
+import { caminhoDoNivel, imagem } from "@/lib/caminho";
 import estilos from "./nivel.module.css";
 import { TextoDoNivel } from "./texto-do-nivel";
 import type { NivelCompleto, ResultadoDaSubmissao } from "./tipos";
@@ -320,7 +320,7 @@ export function Nivel({ id }: { id: string }) {
         </div>
         <div className={estilos.acoesResultado}>
           {resultado.aprovado && proximo ? (
-            <Link href={`/nivel/${proximo.id}`} className="ds-ama">
+            <Link href={caminhoDoNivel(proximo.id)} className="ds-ama">
               Próximo nível
             </Link>
           ) : resultado.aprovado ? (
