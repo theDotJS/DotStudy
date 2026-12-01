@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { imagem } from "@/lib/caminho";
 import estilos from "./rascunho.module.css";
 
 // Itens do menu "|||". Mesma lista do menu do mapa.
@@ -48,9 +49,9 @@ export function Casca({ children }: { children: ReactNode }) {
           <span />
         </button>
         <Link href="/mapa" className={estilos.logo} aria-label="DotStudy, ir para o mapa">
-          <Image src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/logo.svg`} alt="" width={742} height={172} unoptimized priority />
+          <Image src={imagem("logo.svg")} alt="" width={742} height={172} unoptimized priority />
         </Link>
-        <Image className={estilos.gatoTopo} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-topo.svg`} alt="" width={295} height={128} unoptimized />
+        <Image className={estilos.gatoTopo} src={imagem("gato-topo.svg")} alt="" width={295} height={128} unoptimized />
       </header>
 
       <nav

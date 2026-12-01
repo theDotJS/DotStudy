@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nivel } from "./nivel";
+import { NivelEstatico } from "./nivel-estatico";
 
 // Tela de Nível, Exercício e Resultado do MVP. Contrato: GET /levels/:id e POST /levels/:id/submit.
 export const metadata: Metadata = {
@@ -7,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 export function generateStaticParams() {
-  return ["1", "2", "3"].map((id) => ({ id }));
+  return ["1", "2", "3", "abrir"].map((id) => ({ id }));
 }
 
 export default async function Page({ params }: PageProps<"/nivel/[id]">) {
   const { id } = await params;
-  return <Nivel id={id} />;
+  return id === "abrir" ? <NivelEstatico /> : <Nivel id={id} />;
 }
