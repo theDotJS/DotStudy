@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: dotstudy-api
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: apps/api
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: API_PORT
+        value: "10000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dotstudy-db
+          property: connectionString
+      - key: JWT_SEGREDO
+        generateValue: true
+      - key: JWT_EXPIRACAO
+        value: 7d
+      - key: NOTA_DE_CORTE
+        value: "70"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+
+databases:
+  - name: dotstudy-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "16"
+    ipAllowList: []
