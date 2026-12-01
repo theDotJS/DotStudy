@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>DotStudy, landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&amp;family=Saira:wght@400;600&amp;family=Ultra&amp;display=swap">
+<style>
+body{margin:0;background:#34271d}
+a{color:#fcc626}a:hover{color:#ffe07a}
+.u{font-family:'Ultra',Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:#fff}
+.am{font-family:'Amatic SC',cursive;font-weight:700}
+.mu{color:#c9bcae}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ama{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;background:#fcc626;color:#34271d;font-family:'Amatic SC',cursive;font-weight:700;font-size:32px;text-decoration:none}
+.ama:hover{color:#34271d;filter:brightness(1.06)}
+.pil{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px 0 40px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(52,39,29,0) 0%,#5f4b3d 45%,#8b7563 100%);color:#e2d6ca;font-family:'Amatic SC',cursive;font-weight:700;font-size:32px;text-decoration:none}
+.card{background:#463629;border:1.5px solid #5f4b3d;border-radius:20px;box-sizing:border-box}
+.nav a{font-family:'Amatic SC',cursive;font-weight:700;font-size:28px;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+</helmet>
+<div style="font-family:'Saira',sans-serif;color:#fff;background:#34271d;min-height:100vh">
+<header style="background:#b49883">
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:96px">
+<a href="#topo" aria-label="DotStudy, início"><img src="/_blob/861f05122f406e54f47fd98fb7606217" alt="" style="width:clamp(170px,22vw,280px);height:auto;display:block"></a>
+<nav class="nav" aria-label="Seções" style="display:flex;gap:26px;flex-wrap:wrap;align-items:center">
+<a href="#previa">Prévia do app</a><a href="#como">Como funciona</a><a href="EntrarD.dc.html" style="padding:0 18px;border:2px solid #fff;border-radius:999px">Entrar</a>
+</nav>
+</div>
+</header>
+
+<section id="topo" class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:72px">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px;border-left:3px solid #fff;padding-left:24px">
+<h1 class="u" style="font-size:clamp(48px,7vw,92px)">Saiba o que estudar <span style="color:#fcc626">hoje.</span></h1>
+<p class="mu" style="margin:0;font-size:19px;line-height:1.55;max-width:30em">Pratique em sessões curtas, entenda seus erros e retome o que precisa de revisão antes da próxima avaliação.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><a class="ama" href="CadastroD.dc.html">Criar minha conta</a><a href="#previa" class="am" style="font-size:30px;min-height:44px;display:inline-flex;align-items:center">Ver a prévia</a></div>
+</div>
+<div style="flex:1 1 320px;min-width:0;display:flex;justify-content:center">
+<div style="width:min(100%,420px);aspect-ratio:1;border-radius:50%;background:#b49883;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+<img src="/_blob/5a0a327520b316fa4f13ed103e1138c3" alt="O gato Dot sentado" style="width:62%;height:auto;display:block;margin-bottom:6%">
+</div>
+</div>
+</section>
+
+<section id="previa" style="background:#2a1f17;padding:72px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px"><h2 class="u" style="font-size:clamp(36px,4.5vw,60px)">Uma sessão com o Dot.</h2><span class="mu" style="font-size:14px">Demonstração · dados fictícios</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1.4 1 340px;min-width:0;background:#fcc626;color:#34271d;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<span class="am" style="font-size:30px">Recomendação de hoje</span>
+<span style="font-size:14px;font-weight:600">Python básico · Nível 3</span>
+<h3 class="u" style="font-size:clamp(30px,3.5vw,44px);color:#34271d">Repetições e funções</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;max-width:30em">Você acertou entrada e decisões. Agora o Dot quer ver se for e while já fazem sentido.</p>
+<a href="QuizD.dc.html" class="am" style="align-self:flex-start;display:flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;background:#34271d;color:#fcc626;font-size:30px;text-decoration:none">Começar sessão</a>
+</div>
+<div class="card" style="flex:1 1 280px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:14px">
+<span class="am" style="font-size:32px">Sua trilha</span>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:50%;background:#fcc626;color:#34271d;display:flex;align-items:center;justify-content:center;font-family:'Ultra',serif">1</span><div><b>Primeiros passos</b><div class="mu" style="font-size:13px">Concluído · 100%</div></div></div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:50%;background:#fcc626;color:#34271d;display:flex;align-items:center;justify-content:center;font-family:'Ultra',serif">2</span><div><b>Entrada, conversão e decisões</b><div class="mu" style="font-size:13px">Concluído · 100%</div></div></div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:'Ultra',serif">3</span><div><b>Repetições e funções</b><div style="font-size:13px;color:#fcc626">Hoje</div></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="como" class="wrap" style="padding-top:80px;padding-bottom:80px;display:flex;flex-direction:column;gap:32px">
+<h2 class="u" style="font-size:clamp(36px,4.5vw,60px)">Como funciona.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px"><span class="u" style="font-size:44px;color:#fcc626">1</span><h3 class="am" style="margin:0;font-size:34px">Conte ao Dot</h3><p class="mu" style="margin:0;line-height:1.55">No DotChat você escolhe a matéria e diz onde trava. O Dot monta uma trilha a partir dessa dificuldade.</p></div>
+<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px"><span class="u" style="font-size:44px;color:#fcc626">2</span><h3 class="am" style="margin:0;font-size:34px">Estude em níveis curtos</h3><p class="mu" style="margin:0;line-height:1.55">Cada nível tem um texto curto e cinco questões. Com 70% de acerto, o próximo nível abre.</p></div>
+<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px"><span class="u" style="font-size:44px;color:#fcc626">3</span><h3 class="am" style="margin:0;font-size:34px">Entenda o erro</h3><p class="mu" style="margin:0;line-height:1.55">Errou? Você vê qual era a resposta e por quê, e pode refazer o nível na hora.</p></div>
+</div>
+</section>
+
+<section style="background:#b49883;padding:64px 0 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-bottom:56px">
+<h2 class="u" style="font-size:clamp(36px,4.5vw,56px)">Travou? Pergunte ao Dot.</h2>
+<p style="margin:0;font-size:18px;line-height:1.5;color:#2a1f17;max-width:28em">O DotChat conversa com você para descobrir a dificuldade real e transforma a resposta numa trilha de estudo.</p>
+<div><a class="ama" href="DotChatD.dc.html">Abrir o DotChat</a></div>
+</div>
+<div style="flex:1 1 300px;min-width:0;display:flex;justify-content:center"><img src="/_blob/9274ffcc753120f80216e8513b4668c9" alt="O gato Dot espiando" style="width:min(100%,380px);height:auto;display:block"></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+<h2 class="u" style="font-size:clamp(36px,4.5vw,60px);max-width:13em">Sua primeira sessão leva poucos minutos.</h2>
+<a class="ama" href="CadastroD.dc.html">Criar minha conta</a>
+<a class="am" href="EntrarD.dc.html" style="font-size:28px;min-height:44px;display:inline-flex;align-items:center">Já tenho conta</a>
+</section>
+<footer style="border-top:3px solid #fff"><div class="wrap mu" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;padding-bottom:30px;font-size:14px"><span>DotStudy</span><span>Prévia de design · dados fictícios</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2560}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
