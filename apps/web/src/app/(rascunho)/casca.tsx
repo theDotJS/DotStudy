@@ -13,8 +13,7 @@ const ITENS_DO_MENU = [
   { href: "/perfil", icone: "fa-regular fa-user", rotulo: "Perfil" },
   { href: "/dotchat", icone: "fa-solid fa-robot", rotulo: "DotChat" },
   { href: "/biblioteca", icone: "fa-solid fa-book-open", rotulo: "Biblioteca" },
-  { href: "/provas", icone: "fa-regular fa-newspaper", rotulo: "Provas" },
-  { href: "/em-construcao", icone: "fa-solid fa-clock-rotate-left", rotulo: "Histórico" },
+  { href: "/provas", icone: "fa-regular fa-newspaper", rotulo: "Provas (em breve)" },
   { href: "/configuracoes", icone: "fa-solid fa-gear", rotulo: "Configurações" },
   { href: "/sair", icone: "fa-solid fa-right-from-bracket", rotulo: "Sair" },
 ];

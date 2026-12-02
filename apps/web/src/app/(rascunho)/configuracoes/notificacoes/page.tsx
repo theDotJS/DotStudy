@@ -16,6 +16,7 @@ export default function Page() {
       <h1 className={`ds-tp ${telas.tituloDaTela}`} style={{ color: "#fff" }}>
         Notificação
       </h1>
+      <p className="ds-mu">Demonstração visual: as opções não são salvas e ainda não enviam notificações.</p>
       <Chaves />
     </>
   );
