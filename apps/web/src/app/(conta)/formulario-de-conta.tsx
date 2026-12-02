@@ -156,9 +156,7 @@ export function FormularioDeConta({ modo }: Props) {
           })}
 
           {login && (
-            <Link href="/em-construcao" className={`ds-link ${estilos.esqueci}`}>
-              Esqueci minha senha
-            </Link>
+            <p className={`ds-mu ${estilos.esqueci}`}>Recuperação de senha ainda não disponível.</p>
           )}
 
           <button type="submit" className={`ds-ama ${estilos.enviar}`} disabled={enviando}>
@@ -171,22 +169,6 @@ export function FormularioDeConta({ modo }: Props) {
             </p>
           )}
         </form>
-
-        <p className={`ds-am ${estilos.ou}`}>{login ? "ou login com:" : "ou:"}</p>
-        <div className={estilos.redes}>
-          <Link href="/em-construcao" className={estilos.rede}>
-            <b className={estilos.google} aria-hidden="true">
-              G
-            </b>
-            Google
-          </Link>
-          <Link href="/em-construcao" className={estilos.rede}>
-            <b className={estilos.facebook} aria-hidden="true">
-              f
-            </b>
-            Facebook
-          </Link>
-        </div>
 
         <p className={`ds-mu ${estilos.troca}`}>
           {login ? "Ainda não tem conta? " : "Já tem conta? "}

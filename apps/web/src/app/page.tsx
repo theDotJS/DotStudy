@@ -127,7 +127,7 @@ export default function Page() {
         <section className={estilos.faixaTaupe}>
           <div className={`${estilos.wrap} ${estilos.dotchat}`}>
             <div className={estilos.dotchatTexto}>
-              <h2 className={`ds-u ${estilos.tituloSecao}`}>Travou? Pergunte ao Dot.</h2>
+              <h2 className={`ds-u ${estilos.tituloSecao}`}>Monte sua trilha com o Dot.</h2>
               <p>
                 O DotChat conversa com você para descobrir a dificuldade real e transforma a resposta numa trilha de
                 estudo.

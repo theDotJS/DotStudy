@@ -204,7 +204,7 @@ export function Nivel({ id }: { id: string }) {
             Responder as {total} questões
           </button>
           <Link href="/dotchat" className={`ds-link ${estilos.linkPequeno}`}>
-            Tirar dúvida no DotChat
+            Ver minha trilha no DotChat
           </Link>
         </aside>
       </div>

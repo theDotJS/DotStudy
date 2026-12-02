@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 // Fora do MVP: navegação do rascunho. Só Notificação tem tela desenhada.
 const OPCOES = [
   { rotulo: "Notificação", href: "/configuracoes/notificacoes", icone: "fa-regular fa-bell" },
-  { rotulo: "Privacidade", href: "/em-construcao" },
-  { rotulo: "Armazenamento", href: "/em-construcao" },
-  { rotulo: "Ajuda", href: "/em-construcao", icone: "fa-solid fa-question" },
-  { rotulo: "Segurança", href: "/em-construcao" },
+  { rotulo: "Privacidade (em breve)", href: "/em-construcao" },
+  { rotulo: "Armazenamento (em breve)", href: "/em-construcao" },
+  { rotulo: "Ajuda (em breve)", href: "/em-construcao", icone: "fa-solid fa-question" },
+  { rotulo: "Segurança (em breve)", href: "/em-construcao" },
 ];
 
 export default function Page() {

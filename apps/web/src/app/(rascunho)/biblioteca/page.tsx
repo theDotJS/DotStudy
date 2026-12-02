@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   title: "Biblioteca · DotStudy",
 };
 
-// Fora do MVP: navegação do rascunho. Só Matemática tem tela (a apostila).
+// Os materiais serão adicionados à biblioteca após revisão das fontes.
 const MATERIAS = [
   { nome: "Português", href: "/em-construcao" },
-  { nome: "Matemática", href: "/biblioteca/matematica", detalhe: "Apostila · 57%" },
+  { nome: "Matemática", href: "/biblioteca/matematica", detalhe: "Em construção" },
   { nome: "História", href: "/em-construcao" },
   { nome: "Geografia", href: "/em-construcao" },
   { nome: "Biologia", href: "/em-construcao" },
