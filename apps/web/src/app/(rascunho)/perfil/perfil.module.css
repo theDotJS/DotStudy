@@ -43,6 +43,34 @@
     overflow-wrap: anywhere;
 }
 
+.formulario {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    text-align: left;
+}
+
+.formulario input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: #1c1714;
+}
+
+.formulario input:focus-visible {
+    outline: 3px solid var(--ds-amarelo);
+    outline-offset: 2px;
+}
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
 .xp {
     font-size: 30px;
     background: var(--ds-amarelo);

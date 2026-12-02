@@ -209,6 +209,22 @@ describe('Fluxo do MVP (e2e)', () => {
       expect(r.body.token).toEqual(expect.any(String));
     });
 
+    it('perfil altera somente o próprio nome e persiste para o próximo login', async () => {
+      await api().get('/me/profile').expect(401);
+      await api().patch('/me/profile').send({ nome: 'Sem sessão' }).expect(401);
+      const outro = await api().post('/auth/register').send({ nome: 'Outra pessoa', email: `perfil.${sufixo}${DOMINIO}`, senha: 'senhaboa123' }).expect(201);
+      await comoA(api().patch('/me/profile')).send({ nome: '   ' }).expect(422);
+      await comoA(api().patch('/me/profile')).send({ nome: 'Mudança', email: 'outro@exemplo.com', id: outro.body.usuario.id }).expect(422);
+      const atualizado = await comoA(api().patch('/me/profile')).send({ nome: '  Ana Nova  ' }).expect(200);
+      expect(atualizado.body).toEqual({ id: expect.any(String), nome: 'Ana Nova', email: `ana.${sufixo}${DOMINIO}` });
+      const lido = await comoA(api().get('/me/profile')).expect(200);
+      expect(lido.body.nome).toBe('Ana Nova');
+      const alheio = await api().get('/me/profile').set('Authorization', `Bearer ${outro.body.token}`).expect(200);
+      expect(alheio.body.nome).toBe('Outra pessoa');
+      const login = await api().post('/auth/login').send({ email: `ana.${sufixo}${DOMINIO}`, senha: 'senhaboa123' }).expect(200);
+      expect(login.body.usuario.nome).toBe('Ana Nova');
+    });
+
     it('rota protegida sem token devolve 401', async () => {
       const r = await api().get('/me/progress').expect(401);
       expect(r.body.erro.codigo).toBe('NAO_AUTENTICADO');

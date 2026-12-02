@@ -24,6 +24,16 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
+  async consultarPerfil(id: string) {
+    const usuario = await this.prisma.usuario.findUnique({ where: { id }, select: { id: true, nome: true, email: true } });
+    if (!usuario) throw new ErroApi(401, 'NAO_AUTENTICADO', 'Faça login para continuar.');
+    return usuario;
+  }
+
+  async atualizarPerfil(id: string, nome: string) {
+    return this.prisma.usuario.update({ where: { id }, data: { nome }, select: { id: true, nome: true, email: true } });
+  }
+
   async registrar(dados: RegistrarDto): Promise<RespostaDeAutenticacao> {
     // RN-14: senha nunca em texto puro. argon2id e o algoritmo que a OWASP recomenda primeiro.
     const senhaHash = await argon2.hash(dados.senha);

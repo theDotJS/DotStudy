@@ -1,5 +1,10 @@
 # DotStudy — Contrato da API
 
+> Perfil: `GET /me/profile` e `PATCH /me/profile` exigem autenticação. O PATCH aceita
+> somente `{ "nome": "..." }`, remove espaços nas extremidades e valida de 1 a 80
+> caracteres. Ambos retornam `{ id, nome, email }` da conta autenticada, sem senha.
+> Campos adicionais e nomes inválidos retornam 422; sessão inválida retorna 401.
+
 > Atualização para a demo: `GET /me/dotchat` exige autenticação e retorna `{ trilha: null }`
 > ou `{ trilha: { id, titulo, descricao } }`. `POST /me/dotchat` exige autenticação e recebe
 > `{ materia, dificuldade }`: matéria é `trovadorismo`, `python`, `bhaskara` ou
