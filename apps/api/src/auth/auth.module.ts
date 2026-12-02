@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthController } from './auth.controller.js';
+import { PerfilController } from './perfil.controller.js';
 import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import {
@@ -40,7 +41,7 @@ import {
       { ttl: LOGIN_JANELA_MS, limit: LOGIN_TENTATIVAS_POR_JANELA },
     ]),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, PerfilController],
   providers: [AuthService, AuthGuard],
   exports: [AuthGuard, JwtModule],
 })

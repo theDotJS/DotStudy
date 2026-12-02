@@ -11,6 +11,10 @@ const questoes = [
 ];
 
 export async function respostaDemo(caminho: string, opcoes: RequestInit): Promise<unknown> {
+  if (caminho === "/me/profile") {
+    const nome = opcoes.method === "PATCH" ? (JSON.parse(String(opcoes.body)) as { nome: string }).nome : "Granola";
+    return { id: "demo", nome, email: "exemplo@dotstudy.local" };
+  }
   if (caminho === "/me/progress") return { trilhaId: trilha.id, niveis };
   if (caminho === "/me/dotchat") return { trilha };
   if (caminho.startsWith("/auth/")) return { token: "demonstracao", usuario: { id: "demo", nome: "Granola", email: "exemplo@dotstudy.local" } };
