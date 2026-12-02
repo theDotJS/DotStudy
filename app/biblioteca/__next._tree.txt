@@ -2,8 +2,8 @@
 :HL["/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","style"]
 :HL["/DotStudy/app/_next/static/chunks/23a9tlrdf15gg.css","style"]
 :HC["/",""]
-:HL["/DotStudy/app/_next/static/chunks/1-y27el6ugxvq.css","style"]
+:HL["/DotStudy/app/_next/static/chunks/33t6xp-4px-e1.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"biblioteca","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(rascunho)","h":96,"c":"$Q2"}]]
-0:{"b":"89onto1PFbhPu-UormUwc","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"rHigvM3801wVMQZa1hj1c","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
