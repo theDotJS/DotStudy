@@ -486,7 +486,7 @@ describe('Fluxo do MVP (e2e)', () => {
     const chaveAnterior = config.get<string>('OPENAI_API_KEY');
     config.set('OPENAI_API_KEY', 'chave-ficticia-para-teste');
     const plano = { situacao: 'pronta', niveis: Array.from({ length: 3 }, (_, i) => ({
-      titulo: `Nivel ${i + 1}`, objetivo: 'Objetivo', conteudo: 'Explicação',
+      titulo: `Nivel ${i + 1}`, objetivo: 'Objetivo', conteudo: 'Explicação $\u001b[?25l\\Delta=b^2-4ac$',
       questoes: Array.from({ length: 5 }, () => ({ enunciado: 'Pergunta?', alternativas: [
         { texto: 'Certa', correta: true }, { texto: 'B', correta: false },
         { texto: 'C', correta: false }, { texto: 'D', correta: false },
@@ -514,12 +514,13 @@ describe('Fluxo do MVP (e2e)', () => {
       expect(progresso.body.trilhaId).toBe(criada.body.trilha.id);
       const nivelId = progresso.body.niveis[0].nivelId;
       const nivel = await comoA(api().get(`/levels/${nivelId}`)).expect(200);
+      expect(nivel.body.conteudo).toBe('Explicação $\\Delta=b^2-4ac$');
       expect(JSON.stringify(nivel.body)).not.toContain('correta');
       await api().get(`/levels/${nivelId}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
       await api().get(`/me/progress?trilhaId=${criada.body.trilha.id}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
       await comoA(api().get('/me/dotchat')).expect(200);
       expect(provedor).toHaveBeenCalledTimes(3);
-      const chamada = JSON.parse(String((provedor.mock.calls[2][1] as RequestInit).body)) as { input: string; tools?: unknown; store?: boolean };
+      const chamada = JSON.parse((provedor.mock.calls[2][1] as RequestInit).body as string) as { input: string; tools?: unknown; store?: boolean };
       expect(JSON.parse(chamada.input)).toEqual(dados);
       expect(nivel.body.fontes).toEqual([]);
       expect(chamada.tools).toBeUndefined();

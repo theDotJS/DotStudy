@@ -34,6 +34,12 @@ const semLinks: Components = {
   input: () => null,
 };
 
+export function limparCaracteresDeControle(texto: string): string {
+  // Usamos RegExp para não inserir caracteres de controle reais no código-fonte.
+  return texto.replace(new RegExp("\\x1b\\[[0-?]*[ -/]*[@-~]", "g"), "")
+    .replace(new RegExp("[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]", "g"), "");
+}
+
 export function TextoDoNivel({ conteudo, emBotao = false }: { conteudo: string; emBotao?: boolean }) {
   return (
     <Markdown
@@ -42,7 +48,7 @@ export function TextoDoNivel({ conteudo, emBotao = false }: { conteudo: string; 
       components={emBotao ? { ...semLinks, ...dentroDeBotao } : semLinks}
       skipHtml
     >
-      {conteudo}
+      {limparCaracteresDeControle(conteudo)}
     </Markdown>
   );
 }

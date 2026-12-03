@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { ErroDaApi, api, apagarToken, lerToken } from "@/lib/api";
 import { caminhoDoNivel, imagem } from "@/lib/caminho";
 import estilos from "./nivel.module.css";
-import { TextoDoNivel } from "./texto-do-nivel";
+import { TextoDoNivel, limparCaracteresDeControle } from "./texto-do-nivel";
 import type { NivelCompleto, ResultadoDaSubmissao } from "./tipos";
 
 // Fluxo: conteúdo → uma questão por vez → envio → resultado.
@@ -253,7 +253,7 @@ export function Nivel({ id }: { id: string }) {
                   key={alternativa.id}
                   type="button"
                   role="radio"
-                  aria-label={`${LETRAS[i] ?? i + 1}. ${alternativa.texto.replace(/`/g, "").replace(/\$/g, "")}`}
+                  aria-label={`${LETRAS[i] ?? i + 1}. ${limparCaracteresDeControle(alternativa.texto).replace(/`/g, "").replace(/\$/g, "")}`}
                   aria-checked={escolhida === alternativa.id}
                   className={`${estilos.alternativa} ${escolhida === alternativa.id ? estilos.escolhida : ""}`}
                   onClick={() => escolher(questao.id, alternativa.id)}

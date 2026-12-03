@@ -19,6 +19,16 @@ describe('validação da trilha gerada', () => {
   it('aceita uma trilha com exercícios completos', () => {
     expect(validar(plano()).niveis).toHaveLength(3);
   });
+  it('remove sequências de controle da IA sem perder fórmulas ou indentação', () => {
+    const entrada = plano();
+    entrada.niveis[0].conteudo = '$\u001b[?25l\\Delta=b^2-4ac$\n```python\n    print(1)\n```';
+    entrada.niveis[0].questoes[0].alternativas[0].texto = '\u0000Resposta';
+    const resultado = validar(entrada);
+    expect(resultado.niveis[0].conteudo).toBe('$\\Delta=b^2-4ac$\n```python\n    print(1)\n```');
+    expect(resultado.niveis[0].questoes[0].alternativas[0].texto).toBe('Resposta');
+    entrada.niveis[0].questoes[0].alternativas[0].texto = '\u0000';
+    expect(() => validar(entrada)).toThrow();
+  });
   it('rejeita resposta incompleta e gabarito ambíguo', () => {
     const incompleto = plano();
     incompleto.niveis.pop();

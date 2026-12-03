@@ -20,8 +20,17 @@ const string = { type: 'string' };
 const objeto = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 const schema = objeto({ situacao: { type: 'string', enum: ['pronta', 'esclarecer'] }, niveis: { type: 'array', items: objeto({ titulo: string, objetivo: string, conteudo: string, questoes: { type: 'array', items: objeto({ enunciado: string, alternativas: { type: 'array', items: objeto({ texto: string, correta: { type: 'boolean' } }) } }) } }) } });
 
+// Respostas da IA podem conter sequências de controle que quebram fórmulas ou código.
+function limparResposta(valor: unknown): unknown {
+  // oxlint-disable-next-line no-control-regex -- remoção intencional de caracteres de controle.
+  if (typeof valor === 'string') return valor.replace(new RegExp('\\x1b\\[[0-?]*[ -/]*[@-~]', 'g'), '').replace(new RegExp('[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]', 'g'), '');
+  if (Array.isArray(valor)) return valor.map(limparResposta);
+  if (valor && typeof valor === 'object') return Object.fromEntries(Object.entries(valor).map(([chave, item]) => [chave, limparResposta(item)]));
+  return valor;
+}
+
 export function validar(valor: unknown): Plano {
-  const plano = valor as Plano;
+  const plano = limparResposta(valor) as Plano;
   const texto = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
   if (plano?.situacao === 'esclarecer' && Array.isArray(plano.niveis) && plano.niveis.length === 0) return plano;
   if (!plano || plano.situacao !== 'pronta' || !Array.isArray(plano.niveis) || plano.niveis.length !== 3 || !plano.niveis.every(n =>

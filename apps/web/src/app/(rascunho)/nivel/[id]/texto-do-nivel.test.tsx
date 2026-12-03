@@ -12,6 +12,13 @@ describe("formatação de conteúdo de estudo", () => {
     expect(html).toContain("<mfrac>");
   });
 
+  it("corrige sequências de controle em conteúdo já salvo antes de renderizar a fórmula", () => {
+    const html = renderToStaticMarkup(<TextoDoNivel conteudo={'$\u001b[?25l\\Delta=b^2-4ac$'} />);
+    expect(html).toContain("<math");
+    expect(html).not.toContain("?25l");
+    expect(html).toContain("Δ");
+  });
+
   it("não coloca elementos de bloco ou links interativos dentro da alternativa", () => {
     const texto = 'Uma fração $\\frac{1}{2}$ e [um link](https://example.com).\n\n```python\nprint(1)\n```';
     const html = renderToStaticMarkup(<button><TextoDoNivel conteudo={texto} emBotao /></button>);
