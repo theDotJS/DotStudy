@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { contemDadosSensiveisOuLink, validar } from './dotchat.service.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DotchatService, contemDadosSensiveisOuLink, validar } from './dotchat.service.js';
+import type { PrismaService } from '../prisma/prisma.service.js';
+import type { ConfigService } from '@nestjs/config';
 
 function plano() {
   return { situacao: 'pronta' as const, niveis: Array.from({ length: 3 }, () => ({
@@ -35,5 +37,36 @@ describe('validação da trilha gerada', () => {
     expect(contemDadosSensiveisOuLink('meu email é nome@exemplo.com')).toBe(true);
     expect(contemDadosSensiveisOuLink('veja https://exemplo.com')).toBe(true);
     expect(contemDadosSensiveisOuLink('chave sk-proj-abcdefghijklmnopqrstuvwxyz')).toBe(true);
+  });
+});
+
+describe('geração com tema livre', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('envia o tema ao provedor e não atribui uma fonte não verificada', async () => {
+    const criar = vi.fn().mockResolvedValue({ id: '1', titulo: 'Fotossíntese' });
+    const atualizar = vi.fn().mockResolvedValue({ count: 1 });
+    const prisma = {
+      trilha: { findUnique: vi.fn().mockResolvedValue(null) },
+      geracaoTrilha: { upsert: vi.fn(), updateMany: atualizar },
+      $transaction: async (fn: (tx: unknown) => unknown) => fn({ geracaoTrilha: { updateMany: atualizar }, trilha: { create: criar } }),
+    };
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify(plano()) }] }] })));
+    vi.stubGlobal('fetch', fetchMock);
+    const service = new DotchatService(prisma as unknown as PrismaService, { get: () => 'chave-teste' } as unknown as ConfigService);
+    await service.criar('usuario', '  Fotossíntese  ', 'Entender as etapas');
+    const corpo = JSON.parse(String(fetchMock.mock.calls[0][1].body));
+    expect(JSON.parse(corpo.input)).toEqual({ materia: 'Fotossíntese', dificuldade: 'Entender as etapas' });
+    const dados = criar.mock.calls[0][0].data;
+    expect(dados.titulo).toBe('Fotossíntese');
+    expect(dados.niveis.create).toHaveLength(3);
+    expect(dados.niveis.create[0].fontes).toBeUndefined();
+  });
+
+  it('rejeita dados sensíveis no tema antes de reservar uma tentativa', async () => {
+    const prisma = { trilha: { findUnique: vi.fn() }, geracaoTrilha: { upsert: vi.fn() } };
+    const service = new DotchatService(prisma as unknown as PrismaService, {} as ConfigService);
+    await expect(service.criar('usuario', 'nome@exemplo.com', 'Entender o assunto')).rejects.toMatchObject({ codigo: 'DADOS_NAO_PERMITIDOS' });
+    expect(prisma.geracaoTrilha.upsert).not.toHaveBeenCalled();
   });
 });

@@ -8,6 +8,7 @@ import "@fontsource/saira/600.css";
 import "@fontsource/saira/700.css";
 import "@fontsource/ultra/400.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./visual.css";
 

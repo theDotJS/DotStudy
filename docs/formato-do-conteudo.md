@@ -98,3 +98,17 @@ teste em `validar-conteudo.spec.ts`.
   da Adriana, porque vira o número da taxa de rejeição na monografia.
 - Imagens. No MVP o conteúdo é texto.
 - Qualquer dado de usuário.
+
+## 5. Formatação exibida no aplicativo
+
+Os campos `conteudo`, `enunciado` e `alternativas[].texto` aceitam Markdown: parágrafos,
+negrito, itálico, listas e títulos. Para código no meio de uma frase, use uma crase em
+cada lado; para código em várias linhas, use cercas de três crases, opcionalmente com
+o nome da linguagem, preservando a indentação. Fórmulas usam LaTeX com `$...$` no texto
+ou `$$` em linhas separadas para uma expressão destacada. Nas alternativas, prefira
+conteúdo curto e código em linha. Para moeda, escreva “reais” ou escape o cifrão.
+
+O aplicativo não executa código nem renderiza HTML ou imagens enviados no conteúdo.
+Expressões inválidas permanecem visíveis, mas precisam de correção. As fontes são
+apresentadas separadamente; links no texto formatado não substituem fontes verificadas.
+Conteúdo e gabarito gerados por IA continuam exigindo revisão pedagógica.
