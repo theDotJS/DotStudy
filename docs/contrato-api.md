@@ -7,14 +7,15 @@
 
 > Atualização para a demo: `GET /me/dotchat` exige autenticação e retorna `{ trilha: null }`
 > ou `{ trilha: { id, titulo, descricao } }`. `POST /me/dotchat` exige autenticação e recebe
-> `{ materia, dificuldade }`: matéria é `trovadorismo`, `python`, `bhaskara` ou
-> `revolucao_industrial`; dificuldade tem 5 a 500 caracteres. Cria uma única trilha privada
+> `{ materia, dificuldade }`: matéria é um texto de 2 a 120 caracteres; dificuldade tem
+> 5 a 500 caracteres. Os quatro identificadores anteriores continuam aceitos para compatibilidade.
+> Assuntos livres não recebem fontes automáticas. Cria uma única trilha privada
 > com três níveis e retorna seus dados. Uma conta tem no máximo três chamadas de geração,
 > inclusive falhas. Erros incluem `TRILHA_EXISTENTE` (409), `GERACAO_EM_ANDAMENTO` e `LIMITE_DE_GERACOES` (429),
 > `IA_NAO_CONFIGURADA` e `GERACAO_FALHOU` (503). Sem `trilhaId`, `GET /me/progress`
 > agora usa a trilha personalizada da conta ou retorna 404. Trilhas personalizadas não
 > aparecem nas rotas públicas `/tracks`; níveis e progresso são acessíveis só ao dono.
-> `DADOS_NAO_PERMITIDOS` (422) recusa padrões evidentes de e-mail, link ou chave antes
+> `DADOS_NAO_PERMITIDOS` (422) recusa padrões evidentes de e-mail, link ou chave em ambos os campos antes
 > da chamada. `DIFICULDADE_NAO_COMPREENDIDA` (422) pede reformulação quando o modelo
 > sinaliza entrada fora do objetivo ou insuficiente; essa chamada conta no limite de três.
 

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { ErroDaApi, api, apagarToken, lerToken } from "@/lib/api";
 import { caminhoDoNivel, imagem } from "@/lib/caminho";
 import estilos from "./nivel.module.css";
-import { TextoDoNivel } from "./texto-do-nivel";
+import { TextoDoNivel, limparCaracteresDeControle } from "./texto-do-nivel";
 import type { NivelCompleto, ResultadoDaSubmissao } from "./tipos";
 
 // Fluxo: conteúdo → uma questão por vez → envio → resultado.
@@ -240,24 +240,26 @@ export function Nivel({ id }: { id: string }) {
             <p className="ds-tp">
               {nivel.titulo} · Questão {etapa.indice + 1}
             </p>
-            <h1 className={`ds-u ${estilos.enunciado}`} id="enunciado">
-              {questao.enunciado}
-            </h1>
+            <h1 className="sr-only">Questão {etapa.indice + 1}</h1>
+            <div className={estilos.enunciado} id="enunciado">
+              <TextoDoNivel conteudo={questao.enunciado} />
+            </div>
             <p className={`ds-mu ${estilos.aviso}`}>A correção aparece no fim, depois da última questão.</p>
           </section>
           <section className={estilos.respostas}>
-            <div className={estilos.alternativas} role="radiogroup" aria-labelledby="enunciado">
+            <div className={estilos.alternativas} role="radiogroup" aria-label={`Alternativas da questão ${etapa.indice + 1}`}>
               {questao.alternativas.map((alternativa, i) => (
                 <button
                   key={alternativa.id}
                   type="button"
                   role="radio"
+                  aria-label={`${LETRAS[i] ?? i + 1}. ${limparCaracteresDeControle(alternativa.texto).replace(/`/g, "").replace(/\$/g, "")}`}
                   aria-checked={escolhida === alternativa.id}
                   className={`${estilos.alternativa} ${escolhida === alternativa.id ? estilos.escolhida : ""}`}
                   onClick={() => escolher(questao.id, alternativa.id)}
                 >
                   <span className={estilos.letra}>{LETRAS[i] ?? i + 1}</span>
-                  <span>{alternativa.texto}</span>
+                  <span className={estilos.textoAlternativa}><TextoDoNivel conteudo={alternativa.texto} emBotao /></span>
                 </button>
               ))}
             </div>
@@ -344,9 +346,9 @@ export function Nivel({ id }: { id: string }) {
               <span className={item.correta ? estilos.certo : estilos.errado} role="img" aria-label={item.correta ? "Acertou" : "Errou"}>
                 {item.correta ? <IconeCerto /> : <IconeErrado />}
               </span>
-              <span>
-                {i + 1}. {enunciado(item.questaoId)}
-              </span>
+              <div className={estilos.textoResultado}>
+                <span>{i + 1}.</span> <TextoDoNivel conteudo={enunciado(item.questaoId)} />
+              </div>
             </li>
           ))}
         </ul>

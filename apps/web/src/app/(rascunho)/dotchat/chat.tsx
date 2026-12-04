@@ -11,7 +11,6 @@ import estilos from "./chat.module.css";
 // Cada conta tem uma trilha só: se já existe, o chat mostra o atalho para o mapa.
 
 type Trilha = { id: string; titulo: string };
-const materias = [["trovadorismo", "Português: Trovadorismo"], ["python", "Programação: Python básico"], ["bhaskara", "Matemática: Bhaskara"], ["revolucao_industrial", "História: Revolução Industrial"]];
 const DEMO = process.env.NEXT_PUBLIC_DEMO === "true";
 
 export function Chat() {
@@ -24,7 +23,6 @@ export function Chat() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [falhaInicial, setFalhaInicial] = useState(false);
-  const nomeDaMateria = materias.find(([valor]) => valor === materia)?.[1];
 
   useEffect(() => {
     if (!lerToken()) { router.replace("/login"); return; }
@@ -73,22 +71,17 @@ export function Chat() {
             <p className={estilos.dot}>Oi! Vamos montar uma trilha de estudos para você. Qual matéria você quer estudar?</p>
 
             {etapa === "materia" ? (
-              <form className={estilos.bloco} onSubmit={(e) => { e.preventDefault(); if (materia) setEtapa("dificuldade"); }}>
-                <fieldset className={estilos.opcoes}>
-                  <legend className="sr-only">Escolha a matéria</legend>
-                  {materias.map(([valor, nome]) => (
-                    <label key={valor} className={`${estilos.chip} ${materia === valor ? estilos.chipLigado : ""}`}>
-                      <input type="radio" name="materia" value={valor} checked={materia === valor} onChange={() => setMateria(valor)} required />
-                      {nome}
-                    </label>
-                  ))}
-                </fieldset>
-                <p className={estilos.aviso}>Nesta versão, você cria uma trilha em uma única matéria.</p>
-                <button className="ds-ama" type="submit" disabled={!materia}>Continuar</button>
+              <form className={estilos.bloco} onSubmit={(e) => { e.preventDefault(); if (materia.trim().length >= 2) setEtapa("dificuldade"); }}>
+                <div className="ds-campo">
+                  <label htmlFor="materia">Assunto de estudo</label>
+                  <input id="materia" value={materia} onChange={(e) => setMateria(e.target.value)} minLength={2} maxLength={120} required placeholder="Por exemplo: equações do segundo grau" />
+                </div>
+                <p className={estilos.aviso}>Escolha um assunto específico. Você pode criar uma trilha por conta. {DEMO ? "Esta demonstração não envia sua resposta." : "O assunto e a dificuldade serão enviados à OpenAI; não inclua dados pessoais, links ou chaves."}</p>
+                <button className="ds-ama" type="submit" disabled={materia.trim().length < 2}>Continuar</button>
               </form>
             ) : (
               <>
-                <p className={estilos.eu}>{nomeDaMateria}</p>
+                <p className={estilos.eu}>{materia.trim()}</p>
                 <p className={estilos.dot}>Entendi! Qual é a sua dificuldade nessa matéria?</p>
                 <form className={estilos.bloco} onSubmit={enviar}>
                   <div className="ds-campo">

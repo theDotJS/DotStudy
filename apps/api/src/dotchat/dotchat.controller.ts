@@ -1,11 +1,12 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { IsIn, IsString, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { AuthGuard, UsuarioAtual, type UsuarioDoToken } from '../auth/auth.guard.js';
-import { DotchatService, MATERIAS } from './dotchat.service.js';
+import { DotchatService } from './dotchat.service.js';
 
 class CriarTrilhaDto {
-  @IsIn(Object.keys(MATERIAS))
-  materia: keyof typeof MATERIAS;
+  @IsString()
+  @Length(2, 120)
+  materia: string;
 
   @IsString()
   @Length(5, 500)
