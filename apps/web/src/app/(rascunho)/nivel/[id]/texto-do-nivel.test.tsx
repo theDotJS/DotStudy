@@ -12,6 +12,21 @@ describe("formatação de conteúdo de estudo", () => {
     expect(html).toContain("<mfrac>");
   });
 
+  it("separa exemplos completos de HTML do texto, mesmo em trilhas existentes", () => {
+    const texto = 'HTML organiza o conteúdo. Exemplo: `<h1>Olá!</h1><p>Minha primeira página.</p>` cria um título. Use `<img>` para imagens.';
+    const html = renderToStaticMarkup(<TextoDoNivel conteudo={texto} />);
+    expect(html).toMatch(/<p>HTML organiza o conteúdo\. Exemplo: ?<\/p>\s*<pre><code class="language-html">/);
+    expect(html).toContain('&lt;h1&gt;Olá!&lt;/h1&gt;&lt;p&gt;Minha primeira página.&lt;/p&gt;');
+    expect(html).toContain('<p> cria um título. Use <code>&lt;img&gt;</code> para imagens.</p>');
+  });
+
+  it("apresenta o exemplo dentro de uma alternativa sem elementos inválidos no botão", () => {
+    const html = renderToStaticMarkup(<button><TextoDoNivel emBotao conteudo={'Exemplo: `<p>Olá</p>` é um parágrafo.'} /></button>);
+    expect(html).toContain('&lt;p&gt;Olá&lt;/p&gt;');
+    expect(html).toContain('language-html');
+    expect(html).not.toMatch(/<(?:p|pre|div)(?:\s|>)/);
+  });
+
   it("corrige sequências de controle em conteúdo já salvo antes de renderizar a fórmula", () => {
     const html = renderToStaticMarkup(<TextoDoNivel conteudo={'$\u001b[?25l\\Delta=b^2-4ac$'} />);
     expect(html).toContain("<math");
