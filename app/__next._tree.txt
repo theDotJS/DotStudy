@@ -4,4 +4,4 @@
 :HC["/",""]
 :HL["/DotStudy/app/_next/static/chunks/3-joxpxchc_an.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Rut-PhJy6kQ_aYS1Iyue8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"3P0ca7Z6E8kB-zRcqQZVI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

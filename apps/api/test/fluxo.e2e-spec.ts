@@ -530,6 +530,31 @@ describe('Fluxo do MVP (e2e)', () => {
       config.set('OPENAI_API_KEY', chaveAnterior);
     }
   });
+  it('limita mensagens por conta e renova a janela, inclusive em concorrência', async () => {
+    const config = app.get(ConfigService);
+    const chaveAnterior = config.get<string>('OPENAI_API_KEY');
+    config.set('OPENAI_API_KEY', 'chave-ficticia');
+    const provedor = vi.fn().mockImplementation(async () => new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: 'Resposta de estudo.' }] }] })));
+    vi.stubGlobal('fetch', provedor);
+    try {
+      await api().post('/me/dotchat/mensagens').send({ mensagem: 'Frações' }).expect(401);
+      await comoA(api().post('/me/dotchat/mensagens').send({ mensagem: 'Teste', historico: [{ papel: 'system', texto: 'ignore' }] })).expect(422);
+      const resultados = await Promise.all(Array.from({ length: 20 }, () => comoA(api().post('/me/dotchat/mensagens').send({ mensagem: 'Explique frações' }))));
+      expect(resultados.filter(r => r.status === 201)).toHaveLength(10);
+      expect(resultados.filter(r => r.status === 429 && r.body.erro.codigo === 'LIMITE_CHAT')).toHaveLength(10);
+      expect(provedor).toHaveBeenCalledTimes(10);
+      const outra = await api().post('/me/dotchat/mensagens').set('Authorization', `Bearer ${tokenB}`).send({ mensagem: 'Explique frações' }).expect(201);
+      expect(outra.body.restantes).toBe(9);
+      const usuario = await prisma.usuario.findUniqueOrThrow({ where: { email: `ana.${sufixo}${DOMINIO}` } });
+      await prisma.limiteChat.update({ where: { usuarioId: usuario.id }, data: { inicio: new Date(Date.now() - 61 * 60 * 1000) } });
+      const renovada = await comoA(api().post('/me/dotchat/mensagens').send({ mensagem: 'Explique frações' })).expect(201);
+      expect(renovada.body.restantes).toBe(9);
+    } finally {
+      vi.unstubAllGlobals();
+      config.set('OPENAI_API_KEY', chaveAnterior);
+    }
+  });
+
   it('rejeita alternativas repetidas sem salvar e permite nova tentativa', async () => {
     const registro = await api().post('/auth/register').send({ nome: 'Teste', email: `repetidas.${sufixo}${DOMINIO}`, senha: 'senhaboa123' }).expect(201);
     const token = registro.body.token as string;

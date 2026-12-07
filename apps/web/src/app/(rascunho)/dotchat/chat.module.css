@@ -195,3 +195,16 @@
         display: none;
     }
 }
+
+.duvidas { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; border-top: 1px solid var(--ds-taupe); padding-top: 20px; }
+.historico { display: flex; flex-direction: column; gap: 12px; }
+.historico > div { overflow-wrap: anywhere; }
+.textoUsuario { white-space: pre-wrap; }
+.respostaFormatada > :first-child { margin-top: 0; }
+.respostaFormatada > :last-child { margin-bottom: 0; }
+.respostaFormatada pre { max-width: 100%; overflow-x: auto; }
+
+.respostaFormatada ul,
+.respostaFormatada ol { padding-left: 1.4em; margin: 0.6em 0; }
+.respostaFormatada ul { list-style: disc; }
+.respostaFormatada ol { list-style: decimal; }

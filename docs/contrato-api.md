@@ -293,3 +293,7 @@ confirma ou troca, e a troca custa pouco porque está isolada no ponto indicado.
 
 Ranking, amigos, notificações, múltiplas trilhas, painel administrativo e DotChat. O conteúdo entra
 no banco por script de seed, não por rota. Não há rota de escrita de conteúdo no MVP.
+
+## Conversa de dúvidas no DotChat
+
+`POST /me/dotchat/mensagens` exige autenticação e recebe `{ mensagem, historico? }`, com até 1.000 caracteres na mensagem e oito mensagens anteriores (`papel`: `usuario` ou `dot`; `texto`: até 4.000 caracteres). Retorna `{ resposta, restantes }`. Cada conta pode enviar até 10 mensagens por janela de 60 minutos, iniciada na primeira mensagem; falhas do provedor também contam. Ao atingir o limite retorna 429 `LIMITE_CHAT`. O histórico é mantido somente na página e enviado ao provedor para contextualização; é descartado ao sair ou atualizar. A geração de trilhas mantém seu limite separado. O filtro de assunto depende da IA e não garante recusa perfeita.
