@@ -33,8 +33,11 @@ da OpenAI para detalhes de retenção aplicáveis à conta.
   das três chamadas, mas não cria nem consome a trilha; o aluno pode reformular enquanto
   houver tentativas. A classificação depende do modelo e pode errar.
 - O servidor aceita apenas os formatos esperados: pedido de esclarecimento sem níveis ou
-  trilha de três níveis com cinco questões e quatro alternativas cada, sendo uma correta.
-  Isso não comprova que a matéria, a explicação ou o gabarito estão certos: revise a demo.
+  trilha de três níveis com cinco questões e quatro alternativas textualmente distintas cada,
+  sendo uma correta. A comparação ignora diferenças de caixa, espaços e alguns delimitadores
+  de formatação, mas não identifica toda equivalência de significado ou matemática. Se detectar
+  repetição, a API não salva a trilha e informa o erro; a tentativa é contabilizada. Isso não
+  comprova que a matéria, a explicação ou o gabarito estão certos: revise a demo.
 - A entrada rejeita padrões evidentes de e-mail, link e chave de API antes da chamada.
   É uma proteção parcial, não uma garantia de detecção de dados pessoais. O aluno deve
   informar apenas o assunto e a dificuldade de estudo. O backend não usa links produzidos pelo modelo;
