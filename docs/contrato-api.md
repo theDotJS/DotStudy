@@ -12,7 +12,7 @@
 > Assuntos livres não recebem fontes automáticas. Cria uma única trilha privada
 > com três níveis e retorna seus dados. Uma conta tem no máximo três chamadas de geração,
 > inclusive falhas. Erros incluem `TRILHA_EXISTENTE` (409), `GERACAO_EM_ANDAMENTO` e `LIMITE_DE_GERACOES` (429),
-> `IA_NAO_CONFIGURADA` e `GERACAO_FALHOU` (503). Sem `trilhaId`, `GET /me/progress`
+> `IA_NAO_CONFIGURADA`, `GERACAO_FALHOU` e `ALTERNATIVAS_REPETIDAS` (503). No último caso, a trilha não é salva e a tentativa é contabilizada. Sem `trilhaId`, `GET /me/progress`
 > agora usa a trilha personalizada da conta ou retorna 404. Trilhas personalizadas não
 > aparecem nas rotas públicas `/tracks`; níveis e progresso são acessíveis só ao dono.
 > `DADOS_NAO_PERMITIDOS` (422) recusa padrões evidentes de e-mail, link ou chave em ambos os campos antes
