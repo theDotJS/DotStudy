@@ -1,10 +1,10 @@
-:HL["/DotStudy/app/_next/static/chunks/2irzovfpekcjy.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/2ksdvz_rab3yf.css","style"]
-:HC["/",""]
-:HL["/DotStudy/app/_next/static/chunks/33t6xp-4px-e1.css","style"]
+:HL["/DotStudy/app/_next/static/css/7c2b21ae750a3b1e.css","style"]
+:HL["/DotStudy/app/_next/static/css/9d1f363efcdad1c2.css","style"]
+:HL["/DotStudy/app/_next/static/css/11eec11cbd9a0f59.css","style"]
+:HL["/DotStudy/app/_next/static/css/bc84c22506646870.css","style"]
+:HL["/DotStudy/app/_next/static/css/44cba62576010ffc.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
-3:[["children",{"s":{"n":"materia","t":"d","k":"programacao","s":["matematica"]},"h":96,"c":"$Q4"}]]
+3:[["children",{"s":{"n":"materia","t":"d","k":"programacao","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"biblioteca","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(rascunho)","h":96,"c":"$Q2"}]]
-0:{"b":"qiCpDXXHTZmtHD9LtLv-k","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"g_nwe_fe9PgdyPQ40ypi6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

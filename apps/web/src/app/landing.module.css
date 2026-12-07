@@ -61,6 +61,13 @@
     border-radius: 999px;
 }
 
+@media (max-width: 600px) {
+    .topo .wrap { padding-top: 14px; padding-bottom: 14px; gap: 10px 16px; }
+    .nav { gap: 8px 18px; }
+    .nav a { font-size: 24px; }
+    .entrar { padding: 0 20px; background: var(--ds-fundo); border-color: var(--ds-fundo); }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {

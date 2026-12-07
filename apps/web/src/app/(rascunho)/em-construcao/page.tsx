@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Voltar } from "./voltar";
 import { imagem } from "@/lib/caminho";
 import estilos from "./em-construcao.module.css";
 
@@ -24,9 +24,7 @@ export default function Page() {
       <div className={estilos.texto}>
         <h1 className="ds-u">Ainda em construção</h1>
         <p className="ds-mu">Esta parte do DotStudy está sendo feita. Enquanto isso, sua trilha continua de onde parou.</p>
-        <Link href="/mapa" className="ds-ama">
-          Voltar ao mapa
-        </Link>
+        <Voltar />
       </div>
     </div>
   );

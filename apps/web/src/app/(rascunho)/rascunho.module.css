@@ -61,7 +61,7 @@
 .logo {
     display: block;
     width: clamp(170px, 30vw, 380px);
-    align-self: start;
+    align-self: center;
 }
 
 .logo img {
