@@ -29,6 +29,7 @@ model Usuario {
   conclusoes ConclusaoNivel[]
   trilhaPersonalizada Trilha?
   geracao GeracaoTrilha?
+  limiteChat LimiteChat?
 
   @@map("usuarios")
 }
@@ -56,6 +57,14 @@ model GeracaoTrilha {
   atualizadoEm DateTime @updatedAt
   usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
   @@map("geracoes_trilha")
+}
+
+model LimiteChat {
+  usuarioId String @id
+  inicio DateTime @db.Timestamp(3)
+  mensagens Int
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  @@map("limites_chat")
 }
 
 // RN-02 depende de `ordem`: um nivel abre quando o de ordem anterior fecha.

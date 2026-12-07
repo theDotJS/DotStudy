@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { api, apagarToken, ErroDaApi, lerToken } from "@/lib/api";
 import { imagem } from "@/lib/caminho";
+import { TextoDoNivel } from "../nivel/[id]/texto-do-nivel";
 import estilos from "./chat.module.css";
 
 // DotChat: o Dot pergunta a matéria e a dificuldade e a API gera a trilha (POST /me/dotchat).
@@ -23,6 +24,11 @@ export function Chat() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [falhaInicial, setFalhaInicial] = useState(false);
+  const [mensagens, setMensagens] = useState<Array<{ papel: "usuario" | "dot"; texto: string }>>([]);
+  const [pergunta, setPergunta] = useState("");
+  const [enviandoChat, setEnviandoChat] = useState(false);
+  const [erroChat, setErroChat] = useState("");
+  const [restantes, setRestantes] = useState<number | null>(null);
 
   useEffect(() => {
     if (!lerToken()) { router.replace("/login"); return; }
@@ -49,6 +55,23 @@ export function Chat() {
       if (e instanceof ErroDaApi && e.codigo === "TRILHA_EXISTENTE") { router.replace("/mapa"); return; }
       setErro(e instanceof ErroDaApi ? e.message : "Não consegui criar sua trilha. Tente novamente.");
     } finally { setEnviando(false); }
+  }
+
+  async function enviarDuvida(evento: FormEvent) {
+    evento.preventDefault();
+    const texto = pergunta.trim();
+    if (!texto || enviandoChat) return;
+    setErroChat(""); setEnviandoChat(true);
+    try {
+      const resultado = await api<{ resposta: string; restantes: number }>("/me/dotchat/mensagens", {
+        method: "POST", body: JSON.stringify({ mensagem: texto, historico: mensagens.slice(-8) }),
+      });
+      setMensagens(anteriores => [...anteriores, { papel: "usuario", texto }, { papel: "dot", texto: resultado.resposta }]);
+      setPergunta(""); setRestantes(resultado.restantes);
+    } catch (e) {
+      if (e instanceof ErroDaApi && e.status === 401) { apagarToken(); router.replace("/login"); return; }
+      setErroChat(e instanceof ErroDaApi ? e.message : "Não consegui responder. Tente novamente.");
+    } finally { setEnviandoChat(false); }
   }
 
   return (
@@ -99,6 +122,21 @@ export function Chat() {
               </>
             )}
           </>
+        )}
+        {!carregando && !falhaInicial && (
+          <section className={estilos.duvidas} aria-labelledby="titulo-duvidas">
+            <h2 id="titulo-duvidas" className="ds-tp">Tire suas dúvidas</h2>
+            <p className={estilos.aviso}>Pergunte sobre seus estudos. Até 10 mensagens por hora; tentativas com falha também contam. A conversa fica nesta página e é apagada ao sair ou atualizar. Não envie dados pessoais. {DEMO ? "A conversa com IA não está disponível na demonstração." : "Suas mensagens serão enviadas à OpenAI."}</p>
+            <div className={estilos.historico} aria-live="polite" aria-relevant="additions">
+              {mensagens.map((item, indice) => <div key={indice} className={item.papel === "dot" ? estilos.dot : estilos.eu}><span className="sr-only">{item.papel === "dot" ? "Dot: " : "Você: "}</span>{item.papel === "dot" ? <div className={estilos.respostaFormatada}><TextoDoNivel conteudo={item.texto} /></div> : <span className={estilos.textoUsuario}>{item.texto}</span>}</div>)}
+            </div>
+            <form className={estilos.bloco} onSubmit={enviarDuvida}>
+              <div className="ds-campo"><label htmlFor="pergunta-dot">Sua dúvida de estudo</label><textarea id="pergunta-dot" value={pergunta} onChange={e => setPergunta(e.target.value)} maxLength={1000} required disabled={enviandoChat || DEMO} /></div>
+              {restantes !== null && <p className={estilos.aviso}>Mensagens restantes nesta janela: {restantes}.</p>}
+              {erroChat && <p className="ds-erro" role="alert">{erroChat}</p>}
+              <button className="ds-ama" type="submit" disabled={enviandoChat || DEMO || !pergunta.trim()}>{enviandoChat ? "Dot está respondendo..." : "Enviar dúvida"}</button>
+            </form>
+          </section>
         )}
       </section>
 
