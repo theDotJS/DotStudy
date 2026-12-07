@@ -530,4 +530,37 @@ describe('Fluxo do MVP (e2e)', () => {
       config.set('OPENAI_API_KEY', chaveAnterior);
     }
   });
+  it('rejeita alternativas repetidas sem salvar e permite nova tentativa', async () => {
+    const registro = await api().post('/auth/register').send({ nome: 'Teste', email: `repetidas.${sufixo}${DOMINIO}`, senha: 'senhaboa123' }).expect(201);
+    const token = registro.body.token as string;
+    const usuarioId = registro.body.usuario.id as string;
+    const config = app.get(ConfigService);
+    const chaveAnterior = config.get<string>('OPENAI_API_KEY');
+    config.set('OPENAI_API_KEY', 'chave-ficticia');
+    const criarPlano = () => ({ situacao: 'pronta', niveis: Array.from({ length: 3 }, (_, i) => ({
+      titulo: `Nivel ${i + 1}`, objetivo: 'Objetivo', conteudo: 'Conteúdo',
+      questoes: Array.from({ length: 5 }, () => ({ enunciado: 'Pergunta?', alternativas: [
+        { texto: 'Certa', correta: true }, { texto: 'Outra', correta: false },
+        { texto: 'Terceira', correta: false }, { texto: 'Quarta', correta: false },
+      ] })),
+    })) });
+    const invalido = criarPlano();
+    invalido.niveis[2].questoes[4].alternativas[1].texto = ' CERTA ';
+    const resposta = (plano: unknown) => new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify(plano) }] }] }));
+    const provedor = vi.fn().mockResolvedValueOnce(resposta(invalido)).mockResolvedValueOnce(resposta(criarPlano()));
+    vi.stubGlobal('fetch', provedor);
+    try {
+      const dados = { materia: 'Fotossíntese', dificuldade: 'Entender as etapas' };
+      const rejeitada = await api().post('/me/dotchat').set('Authorization', `Bearer ${token}`).send(dados).expect(503);
+      expect(rejeitada.body.erro.codigo).toBe('ALTERNATIVAS_REPETIDAS');
+      expect(await prisma.trilha.findUnique({ where: { usuarioId } })).toBeNull();
+      expect(await prisma.geracaoTrilha.findUnique({ where: { usuarioId } })).toMatchObject({ tentativas: 1, emAndamento: false });
+      await api().post('/me/dotchat').set('Authorization', `Bearer ${token}`).send(dados).expect(201);
+      expect(await prisma.geracaoTrilha.findUnique({ where: { usuarioId } })).toMatchObject({ tentativas: 2, emAndamento: false });
+      expect(provedor).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+      config.set('OPENAI_API_KEY', chaveAnterior);
+    }
+  });
 });
