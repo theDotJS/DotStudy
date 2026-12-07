@@ -2,6 +2,7 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import type { Root, RootContent, PhrasingContent } from "mdast";
 import estilos from "./texto-do-nivel.module.css";
 
 // Alternativas ficam dentro de botões: nelas, só usamos elementos de texto.
@@ -40,10 +41,36 @@ export function limparCaracteresDeControle(texto: string): string {
     .replace(new RegExp("[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]", "g"), "");
 }
 
+// Em trilhas existentes, exemplos completos de HTML podem vir como código em linha.
+// Separe-os sem transformar tags isoladas, como `<img>`, em blocos desnecessários.
+function destacarExemplosHtml() {
+  return (arvore: Root) => {
+    arvore.children = arvore.children.flatMap((no): RootContent[] => {
+      if (no.type !== "paragraph") return [no];
+      const saida: RootContent[] = [];
+      let texto: PhrasingContent[] = [];
+      const adicionarTexto = () => {
+        if (texto.some((item) => item.type !== "text" || item.value.trim())) {
+          saida.push({ type: "paragraph", children: texto });
+        }
+        texto = [];
+      };
+      for (const item of no.children) {
+        if (item.type === "inlineCode" && /<([a-z][\w-]*)\b[^>]*>[\s\S]*?<\/\1\s*>/i.test(item.value)) {
+          adicionarTexto();
+          saida.push({ type: "code", lang: "html", value: item.value });
+        } else texto.push(item);
+      }
+      adicionarTexto();
+      return saida;
+    });
+  };
+}
+
 export function TextoDoNivel({ conteudo, emBotao = false }: { conteudo: string; emBotao?: boolean }) {
   return (
     <Markdown
-      remarkPlugins={[remarkGfm, remarkMath]}
+      remarkPlugins={[remarkGfm, remarkMath, destacarExemplosHtml]}
       rehypePlugins={[[rehypeKatex, { trust: false, maxSize: 10, maxExpand: 100, throwOnError: false }]]}
       components={emBotao ? { ...semLinks, ...dentroDeBotao } : semLinks}
       skipHtml
