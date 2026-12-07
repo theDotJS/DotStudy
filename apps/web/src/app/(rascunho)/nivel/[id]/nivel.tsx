@@ -9,6 +9,7 @@ import { caminhoDoNivel, imagem } from "@/lib/caminho";
 import estilos from "./nivel.module.css";
 import { TextoDoNivel, limparCaracteresDeControle } from "./texto-do-nivel";
 import type { NivelCompleto, ResultadoDaSubmissao } from "./tipos";
+import { embaralharAlternativas } from "./embaralhar-alternativas";
 
 // Fluxo: conteúdo → uma questão por vez → envio → resultado.
 // A correção é só no servidor (RN-08 e RN-09): o navegador nunca sabe a resposta certa antes de enviar,
@@ -77,7 +78,7 @@ export function Nivel({ id }: { id: string }) {
     api<NivelCompleto>(`/levels/${encodeURIComponent(id)}`)
       .then((dados) => {
         if (cancelado) return;
-        setNivel(dados);
+        setNivel(embaralharAlternativas(dados));
         setEtapa({ tipo: "conteudo" });
       })
       .catch((erro: unknown) => {
@@ -129,6 +130,7 @@ export function Nivel({ id }: { id: string }) {
   // RN-04: reprovar não bloqueia. Tentar de novo começa do zero, sem limite.
   function tentarDeNovo() {
     setRespostas({});
+    setNivel((atual) => atual ? embaralharAlternativas(atual) : atual);
     setEtapa({ tipo: "questao", indice: 0 });
   }
 
