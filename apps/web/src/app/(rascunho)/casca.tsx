@@ -24,6 +24,12 @@ export function Casca({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false);
 
   useEffect(() => {
+    if (caminho.replace(/\/+$/, "") !== "/em-construcao") {
+      try { sessionStorage.setItem("dotstudy.ultima-pagina", caminho); } catch { /* armazenamento indisponível */ }
+    }
+  }, [caminho]);
+
+  useEffect(() => {
     if (!menuAberto) return;
     const aoTeclar = (evento: KeyboardEvent) => {
       if (evento.key === "Escape") setMenuAberto(false);

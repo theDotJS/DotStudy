@@ -105,7 +105,7 @@ export function FormularioDeConta({ modo }: Props) {
   }
 
   return (
-    <div className={estilos.tela}>
+    <div className={`${estilos.tela} ${login ? estilos.telaLogin : ""}`}>
       <div className={estilos.arte}>
         {login ? (
           <>
