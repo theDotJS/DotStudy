@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contemDadosSensiveisOuLink, validar } from './dotchat.service.js';
+import { contemDadosSensiveisOuLink, interpretarDificuldade, validar } from './dotchat.service.js';
 
 function plano() {
   return { situacao: 'pronta' as const, niveis: Array.from({ length: 3 }, () => ({
@@ -14,6 +14,20 @@ function plano() {
 }
 
 describe('validação da trilha gerada', () => {
+  it('identifica início do zero, foco específico, pré-requisito e frações', () => {
+    expect(interpretarDificuldade('Quero aprender a soma de frações, mas conheço números inteiros. Estou começando do zero.')).toEqual({
+      comecarDoZero: true,
+      pedeFocoEspecifico: true,
+      informaPreRequisito: true,
+      trabalhaFracoes: true,
+    });
+  });
+
+  it('não transforma uma dificuldade vaga em um tópico inventado', () => {
+    expect(interpretarDificuldade('Não entendo nada do assunto.').comecarDoZero).toBe(false);
+    expect(interpretarDificuldade('Tenho dificuldade com exemplos.').pedeFocoEspecifico).toBe(false);
+  });
+
   it('aceita uma trilha com exercícios completos', () => {
     expect(validar(plano()).niveis).toHaveLength(3);
   });

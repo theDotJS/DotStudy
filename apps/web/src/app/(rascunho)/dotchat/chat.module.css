@@ -6,13 +6,13 @@
     padding-left: clamp(0px, 14vw, 200px);
 }
 
-.painel { position: relative; z-index: 1; width: min(680px, 100%); }
+.painel { position: relative; z-index: 1; width: min(680px, 100%); min-width: 0; }
 .bloco { display: grid; gap: 12px; color: var(--creme); font-family: "Saira", sans-serif; font-size: 17px; font-weight: 400; }
 .fala { padding: 18px 20px; border-radius: 6px 22px 22px 22px; background: #675139; font-size: 18px; line-height: 1.5; }
 .escolha { color: #f6d279; }
 .voltar { justify-self: start; border: 0; background: transparent; color: var(--creme); text-decoration: underline; font: inherit; }
 .bloco label { font-weight: 700; }
-.bloco select, .bloco textarea { width: 100%; padding: 12px; border: 2px solid #8b7563; border-radius: 12px; background: #fffaf0; color: #30231a; font: inherit; }
+.bloco select, .bloco textarea { width: 100%; max-width: 100%; min-width: 0; padding: 12px; border: 2px solid #8b7563; border-radius: 12px; background: #fffaf0; color: #30231a; font: inherit; }
 .bloco textarea { min-height: 110px; resize: vertical; }
 .aviso { font-size: 16px; }
 .botao { justify-self: start; padding: 10px 20px; border: 0; border-radius: 24px; background: #d8ad3c; color: #24190f; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
@@ -124,9 +124,16 @@
 @media (max-width: 700px) {
     .tela {
         padding-left: 0;
+        min-width: 0;
     }
 
     .gato {
         opacity: 0.35;
+    }
+
+    .fala,
+    .aviso,
+    .escolha {
+        overflow-wrap: anywhere;
     }
 }

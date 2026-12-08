@@ -19,6 +19,7 @@
 
 .conteudo {
     max-width: 820px;
+    min-width: 0;
     margin: 0 auto;
 }
 
@@ -33,6 +34,8 @@
 }
 
 .texto {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-family: "Saira", sans-serif;
     font-weight: 400;
     font-size: 18px;
@@ -71,6 +74,8 @@
 }
 
 .fontes {
+    min-width: 0;
+    overflow-wrap: anywhere;
     margin-top: 28px;
     padding: 16px 20px;
     border-left: 4px solid var(--amarelo);
@@ -99,12 +104,14 @@
 
 .comecar {
     margin: 36px 0 0 auto;
-    min-width: 300px;
+    min-width: min(300px, 100%);
+    max-width: 100%;
 }
 
 /* ---------- Questão (tela "Questões nível 1") ---------- */
 
 .questao {
+    min-width: 0;
     min-height: clamp(480px, 44vw, 600px);
 }
 
@@ -124,6 +131,9 @@
 }
 
 .enunciado {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     max-width: 800px;
     margin-left: clamp(0px, 10vw, 140px);
     padding: 0.7em 2.4em;
@@ -146,6 +156,9 @@
 }
 
 .alternativa {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     min-height: 120px;
     padding: 0.3em 1em;
     border: none;
@@ -290,6 +303,10 @@
 
     .alternativa {
         min-height: 84px;
+    }
+
+    .comecar {
+        width: 100%;
     }
 
     .gatoEspiando,
