@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DotchatService, contemDadosSensiveisOuLink, validar } from './dotchat.service.js';
+import { DotchatService, contemDadosSensiveisOuLink, interpretarDificuldade, validar } from './dotchat.service.js';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import type { ConfigService } from '@nestjs/config';
 
@@ -16,6 +16,18 @@ function plano() {
 }
 
 describe('validação da trilha gerada', () => {
+  it('interpreta foco, pré-requisito, início explícito e frações', () => {
+    expect(interpretarDificuldade('Quero aprender a soma de frações, mas conheço números inteiros. Estou começando do zero.')).toEqual({
+      comecarDoZero: true,
+      pedeFocoEspecifico: true,
+      informaPreRequisito: true,
+      trabalhaFracoes: true,
+    });
+  });
+  it('não trata “não entendo nada” como início do zero automaticamente', () => {
+    expect(interpretarDificuldade('Não entendo nada do assunto.')).toMatchObject({ comecarDoZero: false, pedeFocoEspecifico: false });
+  });
+
   it('aceita uma trilha com exercícios completos', () => {
     expect(validar(plano()).niveis).toHaveLength(3);
   });

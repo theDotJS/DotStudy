@@ -521,7 +521,15 @@ describe('Fluxo do MVP (e2e)', () => {
       await comoA(api().get('/me/dotchat')).expect(200);
       expect(provedor).toHaveBeenCalledTimes(3);
       const chamada = JSON.parse((provedor.mock.calls[2][1] as RequestInit).body as string) as { input: string; tools?: unknown; store?: boolean };
-      expect(JSON.parse(chamada.input)).toEqual(dados);
+      expect(JSON.parse(chamada.input)).toEqual({
+        ...dados,
+        orientacao: {
+          comecarDoZero: false,
+          pedeFocoEspecifico: false,
+          informaPreRequisito: false,
+          trabalhaFracoes: false,
+        },
+      });
       expect(nivel.body.fontes).toEqual([]);
       expect(chamada.tools).toBeUndefined();
       expect(chamada.store).toBe(false);
