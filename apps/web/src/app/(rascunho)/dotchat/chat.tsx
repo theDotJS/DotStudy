@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, apagarToken, ErroDaApi, lerToken } from "@/lib/api";
 import { imagem } from "@/lib/caminho";
 import { TextoDoNivel } from "../nivel/[id]/texto-do-nivel";
@@ -29,6 +29,12 @@ export function Chat() {
   const [enviandoChat, setEnviandoChat] = useState(false);
   const [erroChat, setErroChat] = useState("");
   const [restantes, setRestantes] = useState<number | null>(null);
+  const historicoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const historico = historicoRef.current;
+    if (historico) historico.scrollTop = historico.scrollHeight;
+  }, [mensagens, enviandoChat, carregando]);
 
   useEffect(() => {
     if (!lerToken()) { router.replace("/login"); return; }
@@ -127,14 +133,19 @@ export function Chat() {
           <section className={estilos.duvidas} aria-labelledby="titulo-duvidas">
             <h2 id="titulo-duvidas" className="ds-tp">Tire suas dúvidas</h2>
             <p className={estilos.aviso}>Pergunte sobre seus estudos. Até 10 mensagens por hora; tentativas com falha também contam. A conversa fica nesta página e é apagada ao sair ou atualizar. Não envie dados pessoais. {DEMO ? "A conversa com IA não está disponível na demonstração." : "Suas mensagens serão enviadas à OpenAI."}</p>
-            <div className={estilos.historico} aria-live="polite" aria-relevant="additions">
+            <div ref={historicoRef} className={estilos.historico} aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label="Conversa com o Dot">
+              {mensagens.length === 0 && !enviandoChat && <p className={estilos.dot}>Oi! Pode me perguntar sobre o que você está estudando.</p>}
               {mensagens.map((item, indice) => <div key={indice} className={item.papel === "dot" ? estilos.dot : estilos.eu}><span className="sr-only">{item.papel === "dot" ? "Dot: " : "Você: "}</span>{item.papel === "dot" ? <div className={estilos.respostaFormatada}><TextoDoNivel conteudo={item.texto} /></div> : <span className={estilos.textoUsuario}>{item.texto}</span>}</div>)}
+              {enviandoChat && <><p className={`${estilos.eu} ${estilos.textoUsuario}`}><span className="sr-only">Você: </span>{pergunta.trim()}</p><p className={estilos.dot} role="status">Dot está respondendo...</p></>}
             </div>
-            <form className={estilos.bloco} onSubmit={enviarDuvida}>
-              <div className="ds-campo"><label htmlFor="pergunta-dot">Sua dúvida de estudo</label><textarea id="pergunta-dot" value={pergunta} onChange={e => setPergunta(e.target.value)} maxLength={1000} required disabled={enviandoChat || DEMO} /></div>
+            <form className={estilos.compositor} onSubmit={enviarDuvida}>
+              <label className="sr-only" htmlFor="pergunta-dot">Sua dúvida de estudo</label>
+              <div className={estilos.linhaEnvio}>
+                <textarea id="pergunta-dot" value={pergunta} onChange={e => setPergunta(e.target.value)} maxLength={1000} required disabled={enviandoChat || DEMO} rows={2} placeholder="Escreva sua dúvida para o Dot..." />
+                <button className="ds-ama" type="submit" disabled={enviandoChat || DEMO || !pergunta.trim()}>{enviandoChat ? "Aguarde..." : "Enviar"}</button>
+              </div>
               {restantes !== null && <p className={estilos.aviso}>Mensagens restantes nesta janela: {restantes}.</p>}
               {erroChat && <p className="ds-erro" role="alert">{erroChat}</p>}
-              <button className="ds-ama" type="submit" disabled={enviandoChat || DEMO || !pergunta.trim()}>{enviandoChat ? "Dot está respondendo..." : "Enviar dúvida"}</button>
             </form>
           </section>
         )}

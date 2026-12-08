@@ -196,9 +196,20 @@
     }
 }
 
-.duvidas { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; border-top: 1px solid var(--ds-taupe); padding-top: 20px; }
-.historico { display: flex; flex-direction: column; gap: 12px; }
+.duvidas { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; border-top: 1px solid var(--ds-taupe); padding-top: 20px; min-width: 0; }
+.historico { display: flex; flex-direction: column; gap: 12px; height: clamp(260px, 45vh, 480px); overflow-y: auto; padding: 18px; border: 1px solid var(--ds-taupe); border-radius: 18px 18px 0 0; }
 .historico > div { overflow-wrap: anywhere; }
+.historico p { overflow-wrap: anywhere; }
+.compositor { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin-top: -12px; border: 1px solid var(--ds-taupe); border-top: 0; border-radius: 0 0 18px 18px; }
+.linhaEnvio { display: flex; align-items: flex-end; gap: 10px; }
+.linhaEnvio textarea { flex: 1; min-width: 0; resize: vertical; min-height: 52px; max-height: 180px; padding: 12px; border: 1px solid var(--ds-taupe); border-radius: 12px; font: inherit; }
+.linhaEnvio button { flex: none; }
+@media (max-width: 480px) {
+    .historico { height: 300px; padding: 12px; }
+    .linhaEnvio { flex-wrap: wrap; }
+    .linhaEnvio textarea { flex-basis: 100%; }
+    .linhaEnvio button { margin-left: auto; }
+}
 .textoUsuario { white-space: pre-wrap; }
 .respostaFormatada > :first-child { margin-top: 0; }
 .respostaFormatada > :last-child { margin-bottom: 0; }
