@@ -19,7 +19,7 @@
     --bloqueado-sombra: #241b16;
     --bloqueado-icone: #8f7d6e;
 
-    --altura-topo: 76px;
+    --altura-topo: 96px;
     --largura-menu: 248px;
     --no: 76px;
     --no-atual: 88px;
@@ -69,21 +69,35 @@
 
 .logo {
     flex: 1;
+    align-self: stretch;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 6px;
-    font-family: "Ultra", serif;
-    font-size: 42px;
+}
+
+.logo img {
+    width: clamp(150px, 26vw, 360px);
+    max-height: calc(var(--altura-topo) - 6px);
+    height: auto;
+    display: block;
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: #fff;
-    letter-spacing: 1px;
-    line-height: 1;
+    text-decoration: none;
+    min-height: 44px;
+}
+
+.perfil:hover .nomeUsuario {
+    text-decoration: underline;
 }
 
 .gatoEspiando {
-    width: 86px;
-    height: 40px;
-    margin-top: 10px;
+    width: 110px;
+    height: auto;
 }
 
 .usuario {
@@ -729,15 +743,9 @@
         --fator-curva: 0.5;
     }
 
-    .logo {
-        font-size: 23px;
-        gap: 2px;
-    }
-
     .gatoEspiando {
-        width: 44px;
-        height: 22px;
-        margin-top: 6px;
+        width: 56px;
+        height: auto;
     }
 
     .nomeUsuario,

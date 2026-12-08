@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz do nível · Mockup DotStudy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&amp;family=Saira:wght@400;600&amp;family=Ultra&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#fcc626}a:hover{color:#ffe07a}
+.u{font-family:'Ultra',Georgia,serif;font-weight:400;line-height:1.15;margin:0;color:#fff}
+.tp{font-family:'Amatic SC',cursive;font-weight:700;font-size:28px;color:#a39080;margin:0}
+.top{height:76px;background:#b49883;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;flex:none}
+.x{justify-self:start;display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;border-radius:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 16px;border:0;border-radius:0 999px 999px 0;font-family:inherit;font-size:16px;text-align:left;cursor:pointer;box-sizing:border-box}
+.let{font-family:'Amatic SC',cursive;font-weight:700;font-size:28px;width:22px;flex:none}
+.mono{font-family:'JetBrains Mono',monospace;font-size:15px;flex:1}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;border:0;font-family:'Amatic SC',cursive;font-weight:700;font-size:30px;text-decoration:none;cursor:pointer}
+</style>
+<style>
+html{background:#1b130e}
+.mk-moldura{display:flex;justify-content:center}
+.mk-voltar{position:fixed;right:10px;bottom:10px;z-index:99;background:rgba(0,0,0,0.6);color:#fff;font:600 12px 'Saira',sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none}
+.mk-voltar:hover{color:#fcc626}
+</style>
+</head>
+<body>
+<div class="mk-moldura">
+<div id="dc-raiz"></div>
+<template id="dc-molde">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#34271d;font-family:'Saira',sans-serif;color:#fff;display:flex;flex-direction:column">
+<header class="top"><a class="x" href="Nivel.html" aria-label="Sair do quiz"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a><img src="../../apps/web/public/rascunho/logo.svg" alt="DotStudy" style="width:170px;height:auto;display:block;align-self:start"><img src="../../apps/web/public/rascunho/gato-topo.svg" alt="" style="justify-self:end;width:66px;height:auto"></header>
+<main style="flex:1;min-height:0;margin:14px 12px 0;border-left:3px solid #fff;border-right:3px solid #fff;padding:0 16px 12px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px">
+<div role="progressbar" aria-label="Progresso no quiz" aria-valuemin="1" aria-valuemax="5" aria-valuenow="{{num}}" style="flex:1;height:12px;border-radius:999px;background:#5f4b3d;overflow:hidden"><div style="{{barStyle}}"></div></div>
+<span class="tp" style="color:#fff;font-size:26px">{{num}} de 5</span>
+</div>
+<span class="tp">Repetições e funções</span>
+<h1 class="u" style="font-size:24px">{{q.e}}</h1>
+<div role="radiogroup" aria-label="Alternativas" style="display:flex;flex-direction:column;gap:10px;margin-left:-16px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" class="opt" role="radio" aria-checked="{{o.checked}}" style="{{o.style}}" onClick="{{o.pick}}"><span class="let">{{o.letter}}</span><span class="mono">{{o.t}}</span><span style="font-size:12.5px;font-weight:600">{{o.tag}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ false }}">
+<section aria-live="polite" style="{{fbStyle}}">
+<b style="font-family:'Amatic SC',cursive;font-size:30px;line-height:1">{{fbTitle}}</b>
+<p style="margin:0;font-size:14.5px;line-height:1.5">{{q.x}}</p>
+</section>
+</sc-if>
+</main>
+<div style="margin:0 12px;border-left:3px solid #fff;border-right:3px solid #fff;padding:8px 16px 26px">
+<sc-if value="{{showConfirm}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" style="{{confirmStyle}}" onClick="{{confirm}}">Confirmar</button></sc-if>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" style="background:#fcc626;color:#34271d" onClick="{{next}}">Próxima questão</button></sc-if>
+<sc-if value="{{showEnd}}" hint-placeholder-val="{{ false }}"><a class="btn" href="Resultado.html" style="background:#fcc626;color:#34271d">Ver resultado</a></sc-if>
+</div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logica">
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { i: 0, pick: null, ok: false };
+this.Q = [
+{ e: 'Qual comando exibe uma mensagem em Python?', o: ['input()', 'print()', 'if', 'while'], c: 1, x: 'print() mostra uma mensagem na tela. input() faz o contrário: lê o que a pessoa digita.' },
+{ e: 'Qual função recebe texto digitado pela pessoa usuária?', o: ['print()', 'int()', 'input()', 'len()'], c: 2, x: 'input() espera a pessoa digitar e devolve o texto. Para virar número, use int() em cima dele.' },
+{ e: 'Qual valor é um número inteiro?', o: ["'olá'", '3.5', "'42'", '42'], c: 3, x: "42 sem aspas é um inteiro (int). '42' com aspas é texto, e 3.5 é decimal (float)." },
+{ e: 'Qual símbolo é usado para atribuir um valor a uma variável?', o: ['=', '==', '>', '!='], c: 0, x: 'Um = guarda o valor na variável. Dois, ==, comparam se dois valores são iguais.' },
+{ e: 'Qual comando inicia uma decisão?', o: ['print', 'if', 'input', 'def'], c: 1, x: 'if testa uma condição e só executa o bloco quando ela é verdadeira.' }
+];
+}
+renderVals() {
+const { i, pick, ok } = this.state;
+const q = this.Q[i];
+const base = 'background:linear-gradient(90deg,rgba(52,39,29,0) 0%,#5f4b3d 40%,#8b7563 100%);color:#fff;';
+const opts = q.o.map((t, j) => {
+let style = base, tag = '';
+if (ok && j === q.c) { style = 'background:#b9dc9a;color:#22301a;'; tag = 'Correta'; }
+else if (ok && j === pick) { style = 'background:#eba596;color:#3a1712;'; tag = 'Sua resposta'; }
+else if (!ok && j === pick) { style = 'background:#fcc626;color:#34271d;'; }
+return { t, letter: 'ABCD'[j], style, tag, checked: j === pick ? 'true' : 'false', pick: () => { if (!this.state.ok) this.setState({ pick: j }); } };
+});
+const right = ok && pick === q.c;
+return {
+q, opts, ok, num: i + 1,
+barStyle: 'height:100%;border-radius:999px;background:#fcc626;width:' + ((i + 1) * 20) + '%',
+fbTitle: right ? 'Isso! Resposta certa.' : 'Buuuu! Errou! A certa é ' + q.o[q.c],
+fbStyle: 'border-radius:0 18px 18px 0;padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:#34271d;' + (right ? 'background:#b9dc9a' : 'background:#f5f2eb'),
+showConfirm: !ok, showNext: ok && i < 4, showEnd: ok && i === 4,
+confirmStyle: pick === null ? 'background:#5f4b3d;color:#c9bcae' : 'background:#fcc626;color:#34271d',
+confirm: () => { if (this.state.pick !== null) this.setState({ ok: true }); },
+next: () => this.setState({ i: i + 1, pick: null, ok: false })
+};
+}
+}
+</script>
+<script src="dc-mini.js"></script>
+</div>
+<a class="mk-voltar" href="index.html">Todas as telas</a>
+</body>
+</html>

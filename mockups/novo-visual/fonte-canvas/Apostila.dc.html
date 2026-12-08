@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Apostila de Matemática</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&amp;family=Saira:wght@400;600&amp;family=Ultra&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#fcc626}a:hover{color:#ffe07a}
+.u{font-family:'Ultra',Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:#fff}
+.tp{font-family:'Amatic SC',cursive;font-weight:700;font-size:28px;color:#a39080;margin:0}
+.mu{color:#c9bcae}
+.top{height:76px;background:#b49883;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;flex:none}
+.mb{justify-self:start;display:flex;gap:5px;align-items:center;min-width:44px;min-height:44px;padding:0 8px;box-sizing:border-box;border-radius:8px}
+.mb span{width:4px;height:26px;background:#fff;border-radius:2px}
+.ama{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#fcc626;color:#34271d;font-family:'Amatic SC',cursive;font-weight:700;font-size:30px;text-decoration:none}
+.cap{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;text-decoration:none;color:#fff}
+.n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#34271d;font-family:'Saira',sans-serif;color:#fff;display:flex;flex-direction:column">
+<header class="top"><a class="mb" href="Menu.dc.html" aria-label="Abrir o menu"><span></span><span></span><span></span></a><a href="Hoje.dc.html" aria-label="DotStudy, ir para Hoje" style="align-self:start"><img src="/_blob/861f05122f406e54f47fd98fb7606217" alt="" style="width:170px;height:auto;display:block"></a><img src="/_blob/35c41f786c7b5b0f41965ecab66bbfc9" alt="" style="justify-self:end;width:66px;height:auto"></header>
+<main style="flex:1;margin:14px 12px 0;border-left:3px solid #fff;border-right:3px solid #fff;padding:0 16px 24px;display:flex;flex-direction:column;gap:12px">
+<a href="Biblioteca.dc.html" class="tp" style="text-decoration:none;min-height:40px;display:flex;align-items:center">‹ Biblioteca</a>
+<h1 class="u" style="font-size:26px">Apostila de Matemática</h1>
+<div style="display:flex;gap:14px;align-items:flex-start">
+<img src="/_blob/b95717866a4452166518eb7873e47fe5" alt="Capa da Apostila de Matemática, 1º e 2º anos, alinhada à BNCC" style="width:128px;height:auto;border-radius:6px;flex:none">
+<div style="flex:1;display:flex;flex-direction:column;gap:0">
+<div class="cap"><span class="n" style="background:#fcc626;color:#34271d">1</span>Ângulos</div>
+<div class="cap"><span class="n" style="background:#fcc626;color:#34271d">2</span>Equações</div>
+<a class="cap" href="EmConstrucao.dc.html"><span class="n" style="border:2px solid #fff;box-sizing:border-box">3</span><b>Bhaskara</b></a>
+<div class="cap mu"><span class="n" style="background:#5f4b3d">4</span>Trigonometria</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="u" style="font-size:20px">Progresso:</span><span class="tp" style="color:#fff;font-size:32px">57%</span></div>
+<div role="progressbar" aria-label="Progresso na Apostila de Matemática" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57" style="height:14px;border-radius:999px;background:#5f4b3d;overflow:hidden"><div style="width:57%;height:100%;background:#fcc626;border-radius:999px"></div></div>
+<span class="mu" style="font-size:13px">Você parou em Bhaskara.</span>
+</div>
+<a class="ama" href="EmConstrucao.dc.html" style="margin-top:auto">Continuar</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

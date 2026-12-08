@@ -1,331 +1,416 @@
-/* ---------- Carregando e erro ---------- */
+/* Nível: conteúdo, exercício e resultado. Duas colunas no desktop, uma no celular. */
 
 .situacao {
-    display: grid;
-    justify-items: center;
-    gap: 24px;
-    margin: 60px auto 0;
-    max-width: 520px;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
     text-align: center;
-    font-size: 30px;
-    color: var(--texto-pilula);
+    font-size: 18px;
+    color: var(--ds-texto-suave);
 }
 
-.voltarAoMapa {
-    min-width: 260px;
+.duasColunas {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
 }
 
-/* ---------- Conteúdo do nível (não tem desenho no rascunho; usa as mesmas peças) ---------- */
+.lateral {
+    width: 340px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ---------- Conteúdo ---------- */
 
 .conteudo {
-    max-width: 820px;
+    flex: 1;
     min-width: 0;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.ordem {
-    font-size: clamp(26px, 2.9vw, 40px);
-    color: var(--texto-apagado);
+.migalha {
+    text-decoration: none;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
 }
 
-.tituloDoNivel {
-    font-size: clamp(26px, 3.2vw, 42px);
-    margin-bottom: 24px;
-}
-
-.texto {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-family: "Saira", sans-serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 1.65;
-    color: var(--creme);
-}
-
-.texto p,
-.texto ul,
-.texto h3 {
-    margin-bottom: 1em;
-}
-
-.texto ul {
-    padding-left: 1.4em;
-    list-style: disc;
-}
-
-.texto h3 {
-    font-weight: 600;
-    font-size: 1.15em;
-}
-
-.texto strong {
+.migalha:hover {
     color: #fff;
 }
 
+.tituloDoNivel {
+    font-size: clamp(30px, 3.4vw, 42px);
+}
+
+.texto {
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 42em;
+}
+
+.texto p,
+.texto ul {
+    margin: 0 0 14px;
+}
+
+.texto h3 {
+    font-family: "Amatic SC", cursive;
+    font-size: 30px;
+    margin: 18px 0 6px;
+}
+
+.texto strong {
+    color: var(--ds-amarelo);
+}
+
 .texto pre {
+    margin: 0 0 14px;
+    background: var(--ds-creme);
+    color: var(--ds-fundo);
+    border-radius: 0 20px 20px 0;
+    padding: 14px 20px;
+    font-size: 14px;
+    line-height: 1.6;
     overflow-x: auto;
-    white-space: pre;
-    padding: 16px;
-    margin-bottom: 1em;
-    background: #241b15;
-    border-radius: 8px;
-    font-size: 15px;
 }
 
-.fontes {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    margin-top: 28px;
-    padding: 16px 20px;
-    border-left: 4px solid var(--amarelo);
-    background-color: rgba(180, 152, 131, 0.12);
-    font-family: "Saira", sans-serif;
-    font-weight: 400;
-    font-size: 15px;
-}
-
-.fontes h2 {
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 700;
-    font-size: 28px;
-    color: var(--amarelo);
+.texto code {
+    font-family: "Consolas", "Courier New", monospace;
 }
 
 .fontes ul {
-    list-style: none;
-    display: grid;
+    margin: 6px 0 0;
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.resumo {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
     gap: 4px;
+    font-size: 14px;
 }
 
-.fontes a {
-    color: var(--creme);
+.dica {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
-.comecar {
-    margin: 36px 0 0 auto;
-    min-width: min(300px, 100%);
-    max-width: 100%;
-}
-
-/* ---------- Questão (tela "Questões nível 1") ---------- */
-
-.questao {
-    min-width: 0;
-    min-height: clamp(480px, 44vw, 600px);
-}
-
-.gatoEspiando {
-    position: absolute;
-    left: calc(-1 * var(--margem-moldura) - 3px);
-    bottom: 0;
-    width: clamp(220px, 40vw, 552px);
+.dica img {
+    width: 70px;
     height: auto;
-    pointer-events: none;
+    flex: none;
+}
+
+.linkPequeno {
+    align-self: center;
+    font-size: 14px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+/* ---------- Exercício ---------- */
+
+.quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.progressoLinha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.progressoLinha > :global(.ds-barra) {
+    flex: 1;
+    height: 14px;
+    background: var(--ds-borda);
+}
+
+.sair {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    border-radius: 8px;
+}
+
+.sair:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
 }
 
 .contador {
-    font-size: clamp(30px, 3.6vw, 50px);
-    color: var(--texto-pilula);
-    margin: -8px 0 8px;
+    color: #fff;
+    min-width: 70px;
+    text-align: right;
+}
+
+.pergunta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .enunciado {
-    min-width: 0;
-    max-width: 100%;
+    font-size: clamp(18px, 1.7vw, 22px);
+    line-height: 1.5;
     overflow-wrap: anywhere;
-    max-width: 800px;
-    margin-left: clamp(0px, 10vw, 140px);
-    padding: 0.7em 2.4em;
-    border-radius: 0 999px 999px 0;
-    background: linear-gradient(90deg, rgba(52, 39, 29, 0) 0%, #6b4f1c 40%, #a07a18 100%);
-    font-size: clamp(24px, 2.4vw, 32px);
-    line-height: 1.6;
-    text-align: center;
-    color: var(--texto-pilula);
-    white-space: pre-line;
+}
+
+.enunciado p, .textoResultado p { margin: 0 0 0.6em; }
+.enunciado pre, .textoResultado pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 14px;
+    border-radius: 8px;
+    background: var(--ds-creme);
+    color: var(--ds-fundo);
+    font: 14px/1.5 Consolas, "Courier New", monospace;
+}
+.enunciado :global(.katex-display), .texto :global(.katex-display),
+.textoResultado :global(.katex-display), .textoAlternativa :global(.katex-display) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+.textoAlternativa { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.textoResultado { min-width: 0; overflow-wrap: anywhere; }
+.textoResultado > p:first-of-type { display: inline; }
+.textoAlternativa code, .enunciado code, .textoResultado code { font-family: Consolas, "Courier New", monospace; }
+
+.aviso {
+    margin: 0;
+    font-size: 13px;
+}
+
+.respostas {
+    width: 480px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .alternativas {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 270px));
-    gap: clamp(20px, 4.5vw, 60px) clamp(20px, 6.4vw, 88px);
-    justify-content: end;
-    margin-top: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .alternativa {
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    min-height: 120px;
-    padding: 0.3em 1em;
-    border: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 22px;
+    border: 0;
     border-radius: 0 999px 999px 0;
-    background: linear-gradient(90deg, #6d6650 0%, #4f7340 100%);
-    color: #cfc6ad;
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 700;
-    font-size: clamp(26px, 2.6vw, 36px);
-    line-height: 1.5;
-    transition: filter 0.15s ease, transform 0.1s ease;
-}
-
-.alternativa:nth-child(even) {
-    background: linear-gradient(90deg, #7c7658 0%, #5b8f45 100%);
+    background: linear-gradient(90deg, rgba(52, 39, 29, 0) 0%, #5f4b3d 40%, #8b7563 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px;
+    text-align: left;
+    cursor: pointer;
 }
 
 .alternativa:hover {
-    filter: brightness(1.15);
-}
-
-.alternativa:active {
-    transform: translateY(2px);
+    filter: brightness(1.12);
 }
 
 .alternativa:focus-visible {
-    outline: 3px solid var(--amarelo);
+    outline: 3px solid var(--ds-amarelo);
     outline-offset: 3px;
 }
 
-/* ---------- Acertou (tela "13") ---------- */
-
-.acertou {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    min-height: clamp(480px, 44vw, 560px);
+.escolhida {
+    background: var(--ds-amarelo);
+    color: var(--ds-fundo);
 }
 
-.voltar {
-    justify-self: start;
-    min-width: 200px;
-    min-height: 70px;
-    font-size: clamp(28px, 2.8vw, 38px);
+.letra {
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+    font-size: 32px;
+    width: 24px;
+    flex: none;
 }
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.navegacao :global(.ds-ama) {
+    flex: 1;
+}
+
+.anterior {
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+/* ---------- Resultado ---------- */
 
 .placar {
-    margin-top: -40px;
-    font-size: clamp(26px, 2.6vw, 36px);
-    color: var(--creme);
-    text-align: center;
-}
-
-.gatoComemorando {
-    width: clamp(220px, 32vw, 438px);
-    height: auto;
-    margin-bottom: -64px;
-}
-
-.proxima {
-    position: absolute;
-    right: calc(-1 * clamp(14px, 6vw, 96px) + 4px);
-    bottom: 0;
-    width: clamp(150px, 17.6vw, 240px);
-    transition: transform 0.15s ease;
-}
-
-.proxima img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.proxima:hover {
-    transform: translateX(6px);
-}
-
-.proxima:focus-visible {
-    outline: 3px solid var(--creme);
-    outline-offset: 4px;
-}
-
-/* ---------- Errou (tela "Erro") ---------- */
-
-.errou {
-    min-height: clamp(480px, 42vw, 560px);
-}
-
-.gatoChorando {
-    position: absolute;
-    left: calc(-1 * var(--margem-moldura) - 3px);
-    bottom: 0;
-    width: clamp(180px, 31vw, 424px);
-    height: auto;
-    pointer-events: none;
-}
-
-.errouCentro {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 16px;
-    margin-left: clamp(0px, 24vw, 330px);
-}
-
-.errouTitulo {
-    width: clamp(260px, 42vw, 580px);
-    height: auto;
-    margin-top: -40px;
-}
-
-.placarErrou {
-    max-width: 560px;
-    font-size: clamp(24px, 2.3vw, 32px);
-    color: var(--creme);
-    text-align: center;
-    margin-top: -24px;
-}
-
-.botoesErrou {
+    flex: 1;
+    min-width: 0;
     display: flex;
-    gap: clamp(20px, 7vw, 96px);
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.cabecalhoResultado {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.gatoResultado {
+    width: 150px;
+    height: auto;
+    flex: none;
+}
+
+.tituloResultado {
+    font-size: clamp(34px, 3.8vw, 46px);
+    color: var(--ds-amarelo);
+}
+
+.numeros {
+    display: flex;
+    gap: 14px;
+}
+
+.numeroDestaque,
+.numero {
+    flex: 1;
+    border-radius: 0 24px 24px 0;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.numeroDestaque {
+    background: var(--ds-amarelo);
+    color: var(--ds-fundo);
+}
+
+.numeroDestaque :global(.ds-u) {
+    color: var(--ds-fundo);
+}
+
+.numero {
+    background: var(--ds-borda);
+}
+
+.numeroDestaque span,
+.numero span {
+    font-size: 48px;
+}
+
+.numeroDestaque small,
+.numero small {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.acoesResultado {
+    display: flex;
+}
+
+.porQuestao {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.porQuestao li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 46px;
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1.5px solid var(--ds-borda);
+}
+
+.certo,
+.errado {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    flex: none;
 }
 
-.botoesErrou > * {
-    min-width: clamp(200px, 20vw, 280px);
-    min-height: clamp(70px, 7.3vw, 100px);
+.certo {
+    background: var(--ds-certo);
+    color: var(--ds-certo-texto);
 }
 
-@media (max-width: 760px) {
-    .enunciado {
-        margin-left: 0;
-        padding: 0.6em 1.4em;
+.errado {
+    background: var(--ds-errado);
+    color: var(--ds-errado-texto);
+}
+
+.botoesPequenos {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.botoesPequenos > * {
+    flex: 1;
+    padding: 0 16px;
+    font-size: 26px;
+    white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+    .duasColunas {
+        flex-direction: column;
+        gap: 28px;
     }
 
-    .alternativas {
-        grid-template-columns: minmax(0, 1fr);
-        justify-content: stretch;
-    }
-
-    .alternativa {
-        min-height: 84px;
-    }
-
-    .comecar {
+    .lateral,
+    .respostas {
         width: 100%;
     }
 
-    .gatoEspiando,
-    .gatoChorando {
-        opacity: 0.35;
-    }
-
-    .errouCentro {
-        margin-left: 0;
-    }
-}
-
-/* Abaixo de ~820px o placar encosta no Voltar e a margem negativa o jogava por cima do botão. */
-@media (max-width: 900px) {
-    .acertou {
-        align-content: start;
-    }
-
-    .placar {
-        margin-top: 0;
+    .gatoResultado {
+        width: 100px;
     }
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import base from "../../rascunho.module.css";
+import telas from "../../telas.module.css";
 import estilos from "./exatas.module.css";
 
 // Fora do MVP: assuntos e porcentagens são os de exemplo do rascunho. A busca filtra na própria tela.
@@ -20,56 +20,51 @@ function normalizar(texto: string) {
   return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
+function Situacao({ progresso }: { progresso: number }) {
+  if (progresso === 100) return <span className={`ds-tag ${estilos.feito}`}>Concluído</span>;
+  if (progresso > 0) return <span className={`ds-tag ${estilos.andamento}`}>{progresso}% · Continuar</span>;
+  return <span className={`ds-tag ${estilos.novo}`}>Começar</span>;
+}
+
 export function Assuntos() {
   const [busca, setBusca] = useState("");
   const visiveis = ASSUNTOS.filter((assunto) => normalizar(assunto.nome).includes(normalizar(busca.trim())));
 
   return (
     <>
-      <form className={estilos.busca} role="search" onSubmit={(evento) => evento.preventDefault()}>
-        <label htmlFor="busca-assunto" className="sr-only">
-          Buscar assunto
-        </label>
-        <input
-          id="busca-assunto"
-          type="search"
-          placeholder="Search"
-          value={busca}
-          onChange={(evento) => setBusca(evento.target.value)}
-        />
-        <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-      </form>
+      <div className={estilos.cabecalho}>
+        <div>
+          <Link href="/provas" className={`ds-tp ${telas.migalha}`}>
+            ‹ Provas
+          </Link>
+          <h1 className="ds-tp" style={{ fontSize: 52, color: "#fff" }}>
+            Provas de Exatas
+          </h1>
+        </div>
+        <form className={estilos.busca} role="search" onSubmit={(evento) => evento.preventDefault()}>
+          <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+          <label htmlFor="busca-assunto" className="sr-only">
+            Buscar assunto
+          </label>
+          <input
+            id="busca-assunto"
+            type="search"
+            placeholder="Buscar assunto"
+            value={busca}
+            onChange={(evento) => setBusca(evento.target.value)}
+          />
+        </form>
+      </div>
 
-      {visiveis.length === 0 && <p className={estilos.vazio}>Nenhum assunto com esse nome.</p>}
+      {visiveis.length === 0 && <p className={`ds-mu ${estilos.vazio}`}>Nenhum assunto com esse nome.</p>}
 
-      <ul className={estilos.grade}>
+      <ul className={`${telas.grade2} ${estilos.lista}`}>
         {visiveis.map((assunto) => (
-          <li key={assunto.nome} className={estilos.cartao}>
-            <h2 className={`${base.tituloGrande} ${estilos.nome}`}>{assunto.nome}</h2>
-            <div className={estilos.linhaDaBarra}>
-              <div
-                className={`${base.barra} ${estilos.barra}`}
-                role="progressbar"
-                aria-label={`Progresso em ${assunto.nome}`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={assunto.progresso}
-              >
-                {assunto.progresso > 0 && (
-                  <div className={base.barraCheia} style={{ width: `${assunto.progresso}%` }} />
-                )}
-              </div>
-              <span className={estilos.percentual}>{assunto.progresso}%</span>
-            </div>
-            {assunto.progresso === 100 ? (
-              <span className={estilos.feito} role="img" aria-label="Concluído">
-                <i className="fa-solid fa-check" aria-hidden="true" />
-              </span>
-            ) : (
-              <Link href="/em-construcao" className={estilos.comecar}>
-                Começar
-              </Link>
-            )}
+          <li key={assunto.nome}>
+            <Link href="/em-construcao" className={`ds-pil ${estilos.assunto}`}>
+              <b>{assunto.nome}</b>
+              <Situacao progresso={assunto.progresso} />
+            </Link>
           </li>
         ))}
       </ul>

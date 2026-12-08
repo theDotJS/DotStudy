@@ -1,0 +1,222 @@
+/* Entrar e cadastro: duas colunas (arte e formulário) no desktop, uma coluna no celular. */
+
+.pagina {
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ds-fundo);
+    color: var(--ds-texto);
+    font-family: "Saira", sans-serif;
+}
+
+.topo {
+    height: clamp(72px, 8.2vw, 104px);
+    background: var(--ds-taupe);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(14px, 5vw, 64px);
+    flex: none;
+}
+
+.logo {
+    align-self: center;
+    display: block;
+    width: clamp(170px, 30vw, 380px);
+}
+
+.logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.gatoTopo {
+    width: clamp(64px, 12vw, 150px);
+    height: auto;
+}
+
+.moldura {
+    flex: 1;
+    margin: clamp(16px, 2.2vw, 28px) clamp(10px, 4.4vw, 56px) 0;
+    padding: 16px clamp(18px, 5.6vw, 72px) 40px;
+    border-left: 3px solid #fff;
+    border-right: 3px solid #fff;
+    display: flex;
+}
+
+.tela {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(32px, 5.6vw, 72px);
+}
+
+.arte {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.circulo {
+    width: min(100%, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ds-taupe);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.circulo img {
+    width: 60%;
+    height: auto;
+    margin-bottom: 5%;
+}
+
+.frase {
+    margin: 0;
+    font-size: 34px;
+    color: var(--ds-texto-suave);
+    text-align: center;
+}
+
+.arte:has(.gatoEspiando) {
+    align-items: flex-start;
+}
+
+.apoio {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    max-width: 24em;
+}
+
+.gatoEspiando {
+    width: min(100%, 340px);
+    height: auto;
+    margin-top: 12px;
+}
+
+.coluna {
+    flex: 1;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.titulo {
+    font-size: clamp(36px, 4vw, 52px);
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.esqueci {
+    align-self: flex-end;
+    font-size: 14px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.enviar {
+    width: 100%;
+    margin-top: 4px;
+    font-size: 34px;
+}
+
+.erroGeral {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 0 14px 14px 0;
+    background: var(--ds-errado);
+    color: var(--ds-errado-texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ou {
+    margin: 0;
+    text-align: center;
+    font-size: 26px;
+    color: var(--ds-texto-apagado);
+}
+
+.redes {
+    display: flex;
+    gap: 12px;
+}
+
+.rede {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    border-radius: 999px;
+    background: var(--ds-creme);
+    color: var(--ds-fundo);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rede:hover {
+    filter: brightness(0.95);
+    color: var(--ds-fundo);
+}
+
+.google {
+    color: #4285f4;
+}
+
+.facebook {
+    color: #1877f2;
+}
+
+.troca {
+    margin: 0;
+    text-align: center;
+    font-size: 15px;
+}
+
+@media (max-width: 820px) {
+    .tela {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .telaLogin .arte { order: 2; }
+
+    .coluna { width: 100%; }
+
+    .telaLogin .coluna { order: 1; }
+
+    .moldura { padding-top: 24px; }
+
+    .circulo {
+        width: 140px;
+    }
+
+    .frase {
+        font-size: 28px;
+    }
+
+    .coluna {
+        max-width: none;
+    }
+
+    .gatoEspiando {
+        display: none;
+    }
+}

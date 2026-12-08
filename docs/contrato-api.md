@@ -1,15 +1,21 @@
 # DotStudy — Contrato da API
 
+> Perfil: `GET /me/profile` e `PATCH /me/profile` exigem autenticação. O PATCH aceita
+> somente `{ "nome": "..." }`, remove espaços nas extremidades e valida de 1 a 80
+> caracteres. Ambos retornam `{ id, nome, email }` da conta autenticada, sem senha.
+> Campos adicionais e nomes inválidos retornam 422; sessão inválida retorna 401.
+
 > Atualização para a demo: `GET /me/dotchat` exige autenticação e retorna `{ trilha: null }`
 > ou `{ trilha: { id, titulo, descricao } }`. `POST /me/dotchat` exige autenticação e recebe
-> `{ materia, dificuldade }`: matéria é `trovadorismo`, `python`, `bhaskara` ou
-> `revolucao_industrial`; dificuldade tem 5 a 500 caracteres. Cria uma única trilha privada
+> `{ materia, dificuldade }`: matéria é um texto de 2 a 120 caracteres; dificuldade tem
+> 5 a 500 caracteres. Os quatro identificadores anteriores continuam aceitos para compatibilidade.
+> Assuntos livres não recebem fontes automáticas. Cria uma única trilha privada
 > com três níveis e retorna seus dados. Uma conta tem no máximo três chamadas de geração,
 > inclusive falhas. Erros incluem `TRILHA_EXISTENTE` (409), `GERACAO_EM_ANDAMENTO` e `LIMITE_DE_GERACOES` (429),
-> `IA_NAO_CONFIGURADA` e `GERACAO_FALHOU` (503). Sem `trilhaId`, `GET /me/progress`
+> `IA_NAO_CONFIGURADA`, `GERACAO_FALHOU` e `ALTERNATIVAS_REPETIDAS` (503). No último caso, a trilha não é salva e a tentativa é contabilizada. Sem `trilhaId`, `GET /me/progress`
 > agora usa a trilha personalizada da conta ou retorna 404. Trilhas personalizadas não
 > aparecem nas rotas públicas `/tracks`; níveis e progresso são acessíveis só ao dono.
-> `DADOS_NAO_PERMITIDOS` (422) recusa padrões evidentes de e-mail, link ou chave antes
+> `DADOS_NAO_PERMITIDOS` (422) recusa padrões evidentes de e-mail, link ou chave em ambos os campos antes
 > da chamada. `DIFICULDADE_NAO_COMPREENDIDA` (422) pede reformulação quando o modelo
 > sinaliza entrada fora do objetivo ou insuficiente; essa chamada conta no limite de três.
 
@@ -287,3 +293,7 @@ confirma ou troca, e a troca custa pouco porque está isolada no ponto indicado.
 
 Ranking, amigos, notificações, múltiplas trilhas, painel administrativo e DotChat. O conteúdo entra
 no banco por script de seed, não por rota. Não há rota de escrita de conteúdo no MVP.
+
+## Conversa de dúvidas no DotChat
+
+`POST /me/dotchat/mensagens` exige autenticação e recebe `{ mensagem, historico? }`, com até 1.000 caracteres na mensagem e oito mensagens anteriores (`papel`: `usuario` ou `dot`; `texto`: até 4.000 caracteres). Retorna `{ resposta, restantes }`. Cada conta pode enviar até 10 mensagens por janela de 60 minutos, iniciada na primeira mensagem; falhas do provedor também contam. Ao atingir o limite retorna 429 `LIMITE_CHAT`. O histórico é mantido somente na página e enviado ao provedor para contextualização; é descartado ao sair ou atualizar. A geração de trilhas mantém seu limite separado. O filtro de assunto depende da IA e não garante recusa perfeita.

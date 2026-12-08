@@ -4,10 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { api, apagarToken, ErroDaApi, lerToken } from "@/lib/api";
+import { imagem } from "@/lib/caminho";
+import { TextoDoNivel } from "../nivel/[id]/texto-do-nivel";
 import estilos from "./chat.module.css";
 
+// DotChat: o Dot pergunta a matéria e a dificuldade e a API gera a trilha (POST /me/dotchat).
+// Cada conta tem uma trilha só: se já existe, o chat mostra o atalho para o mapa.
+
 type Trilha = { id: string; titulo: string };
-const materias = [["trovadorismo", "Português: Trovadorismo"], ["python", "Programação: Python básico"], ["bhaskara", "Matemática: Bhaskara"], ["revolucao_industrial", "História: Revolução Industrial"]];
+const DEMO = process.env.NEXT_PUBLIC_DEMO === "true";
 
 export function Chat() {
   const router = useRouter();
@@ -19,6 +24,11 @@ export function Chat() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [falhaInicial, setFalhaInicial] = useState(false);
+  const [mensagens, setMensagens] = useState<Array<{ papel: "usuario" | "dot"; texto: string }>>([]);
+  const [pergunta, setPergunta] = useState("");
+  const [enviandoChat, setEnviandoChat] = useState(false);
+  const [erroChat, setErroChat] = useState("");
+  const [restantes, setRestantes] = useState<number | null>(null);
 
   useEffect(() => {
     if (!lerToken()) { router.replace("/login"); return; }
@@ -47,32 +57,106 @@ export function Chat() {
     } finally { setEnviando(false); }
   }
 
-  return <div className={estilos.tela}>
-    <Image className={estilos.gato} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-sentado.svg`} alt="" width={336} height={390} unoptimized />
-    <div className={estilos.painel}>
-      {process.env.NEXT_PUBLIC_DEMO === "true" && <p className={estilos.aviso}>Demonstração: respostas simuladas, sem conexão com IA.</p>}
-      {carregando ? <p role="status">Carregando...</p> : trilha ? <div className={estilos.bloco}>
-        <p>Sua trilha de {trilha.titulo} está pronta!</p><Link className={estilos.botao} href="/mapa">Ir para minha trilha</Link>
-      </div> : falhaInicial ? <p role="alert">{erro}</p> : etapa === "materia" ? <form className={estilos.bloco} onSubmit={(e) => { e.preventDefault(); if (materia) setEtapa("dificuldade"); }}>
-        <p className={estilos.fala}>Oi! Vamos montar uma trilha de estudos para você. Qual matéria você quer estudar?</p>
-        <p className={estilos.aviso}>Nesta demonstração, você poderá criar uma trilha em uma única matéria.</p>
-        <label htmlFor="materia">Escolha a matéria</label>
-        <select id="materia" value={materia} onChange={(e) => setMateria(e.target.value)} required>
-          <option value="">Escolha uma matéria</option>{materias.map(([valor, nome]) => <option key={valor} value={valor}>{nome}</option>)}
-        </select>
-        <button className={estilos.botao} type="submit">Continuar</button>
-      </form> : <form className={estilos.bloco} onSubmit={enviar}>
-        <p className={estilos.escolha}>Você escolheu: {materias.find(([valor]) => valor === materia)?.[1]}</p>
-        <p className={estilos.fala}>Entendi! Qual é a sua dificuldade nessa matéria?</p>
-        <label htmlFor="dificuldade">Conte ao Dot</label>
-        <textarea id="dificuldade" value={dificuldade} onChange={(e) => setDificuldade(e.target.value)} minLength={5} maxLength={500} required disabled={enviando} placeholder="Por exemplo: tenho dificuldade de decorar fórmulas." />
-        <p className={estilos.aviso}>Descreva só sua dificuldade na matéria. {process.env.NEXT_PUBLIC_DEMO === "true" ? "Esta demonstração não envia sua resposta." : "Sua resposta será enviada à OpenAI; não inclua dados pessoais, links ou chaves."}</p>
-        <p className={estilos.aviso}>Há até três tentativas de geração, inclusive se o Dot pedir esclarecimentos.</p>
-        {erro && <p role="alert">{erro}</p>}
-        <button className={estilos.botao} disabled={enviando} type="submit">{enviando ? "Preparando sua trilha..." : "Criar minha trilha"}</button>
-        <button className={estilos.voltar} disabled={enviando} type="button" onClick={() => { setErro(""); setEtapa("materia"); }}>Trocar matéria</button>
-        {enviando && <p role="status">Pode levar um instante. Não feche esta página.</p>}
-      </form>}
+  async function enviarDuvida(evento: FormEvent) {
+    evento.preventDefault();
+    const texto = pergunta.trim();
+    if (!texto || enviandoChat) return;
+    setErroChat(""); setEnviandoChat(true);
+    try {
+      const resultado = await api<{ resposta: string; restantes: number }>("/me/dotchat/mensagens", {
+        method: "POST", body: JSON.stringify({ mensagem: texto, historico: mensagens.slice(-8) }),
+      });
+      setMensagens(anteriores => [...anteriores, { papel: "usuario", texto }, { papel: "dot", texto: resultado.resposta }]);
+      setPergunta(""); setRestantes(resultado.restantes);
+    } catch (e) {
+      if (e instanceof ErroDaApi && e.status === 401) { apagarToken(); router.replace("/login"); return; }
+      setErroChat(e instanceof ErroDaApi ? e.message : "Não consegui responder. Tente novamente.");
+    } finally { setEnviandoChat(false); }
+  }
+
+  return (
+    <div className={estilos.tela}>
+      <section className={estilos.conversa} aria-labelledby="titulo-dotchat">
+        <h1 id="titulo-dotchat" className={`ds-u ${estilos.titulo}`}>DotChat</h1>
+        {DEMO && <p className={estilos.aviso}>Demonstração: respostas simuladas, sem conexão com IA.</p>}
+
+        {carregando ? (
+          <p className={estilos.dot} role="status">Carregando...</p>
+        ) : falhaInicial ? (
+          <p className={estilos.dot} role="alert">{erro}</p>
+        ) : trilha ? (
+          <>
+            <p className={estilos.dot}>Sua trilha de {trilha.titulo} está pronta! Cada nível tem um texto curto e 5 questões.</p>
+            <Link className={`ds-ama ${estilos.irParaTrilha}`} href="/mapa">Ir para minha trilha</Link>
+          </>
+        ) : (
+          <>
+            <p className={estilos.dot}>Oi! Vamos montar uma trilha de estudos para você. Qual matéria você quer estudar?</p>
+
+            {etapa === "materia" ? (
+              <form className={estilos.bloco} onSubmit={(e) => { e.preventDefault(); if (materia.trim().length >= 2) setEtapa("dificuldade"); }}>
+                <div className="ds-campo">
+                  <label htmlFor="materia">Assunto de estudo</label>
+                  <input id="materia" value={materia} onChange={(e) => setMateria(e.target.value)} minLength={2} maxLength={120} required placeholder="Por exemplo: equações do segundo grau" />
+                </div>
+                <p className={estilos.aviso}>Escolha um assunto específico. Você pode criar uma trilha por conta. {DEMO ? "Esta demonstração não envia sua resposta." : "O assunto e a dificuldade serão enviados à OpenAI; não inclua dados pessoais, links ou chaves."}</p>
+                <button className="ds-ama" type="submit" disabled={materia.trim().length < 2}>Continuar</button>
+              </form>
+            ) : (
+              <>
+                <p className={estilos.eu}>{materia.trim()}</p>
+                <p className={estilos.dot}>Entendi! Qual é a sua dificuldade nessa matéria?</p>
+                <form className={estilos.bloco} onSubmit={enviar}>
+                  <div className="ds-campo">
+                    <label htmlFor="dificuldade">Conte ao Dot</label>
+                    <textarea id="dificuldade" value={dificuldade} onChange={(e) => setDificuldade(e.target.value)} minLength={5} maxLength={500} required disabled={enviando} placeholder="Por exemplo: tenho dificuldade de decorar fórmulas." />
+                  </div>
+                  <p className={estilos.aviso}>Descreva só sua dificuldade na matéria. {DEMO ? "Esta demonstração não envia sua resposta." : "Sua resposta será enviada à OpenAI; não inclua dados pessoais, links ou chaves."}</p>
+                  {erro && <p className="ds-erro" role="alert">{erro}</p>}
+                  <div className={estilos.botoes}>
+                    <button className="ds-ama" disabled={enviando} type="submit">{enviando ? "Preparando sua trilha..." : "Criar minha trilha"}</button>
+                    <button className={`ds-link ${estilos.voltar}`} disabled={enviando} type="button" onClick={() => { setErro(""); setEtapa("materia"); }}>Trocar matéria</button>
+                  </div>
+                  {enviando && <p className={estilos.aviso} role="status">Pode levar um instante. Não feche esta página.</p>}
+                </form>
+              </>
+            )}
+          </>
+        )}
+        {!carregando && !falhaInicial && (
+          <section className={estilos.duvidas} aria-labelledby="titulo-duvidas">
+            <h2 id="titulo-duvidas" className="ds-tp">Tire suas dúvidas</h2>
+            <p className={estilos.aviso}>Pergunte sobre seus estudos. Até 10 mensagens por hora; tentativas com falha também contam. A conversa fica nesta página e é apagada ao sair ou atualizar. Não envie dados pessoais. {DEMO ? "A conversa com IA não está disponível na demonstração." : "Suas mensagens serão enviadas à OpenAI."}</p>
+            <div className={estilos.historico} aria-live="polite" aria-relevant="additions">
+              {mensagens.map((item, indice) => <div key={indice} className={item.papel === "dot" ? estilos.dot : estilos.eu}><span className="sr-only">{item.papel === "dot" ? "Dot: " : "Você: "}</span>{item.papel === "dot" ? <div className={estilos.respostaFormatada}><TextoDoNivel conteudo={item.texto} /></div> : <span className={estilos.textoUsuario}>{item.texto}</span>}</div>)}
+            </div>
+            <form className={estilos.bloco} onSubmit={enviarDuvida}>
+              <div className="ds-campo"><label htmlFor="pergunta-dot">Sua dúvida de estudo</label><textarea id="pergunta-dot" value={pergunta} onChange={e => setPergunta(e.target.value)} maxLength={1000} required disabled={enviandoChat || DEMO} /></div>
+              {restantes !== null && <p className={estilos.aviso}>Mensagens restantes nesta janela: {restantes}.</p>}
+              {erroChat && <p className="ds-erro" role="alert">{erroChat}</p>}
+              <button className="ds-ama" type="submit" disabled={enviandoChat || DEMO || !pergunta.trim()}>{enviandoChat ? "Dot está respondendo..." : "Enviar dúvida"}</button>
+            </form>
+          </section>
+        )}
+      </section>
+
+      <aside className={estilos.lateral}>
+        <h2 className="ds-tp">{trilha ? "Sua trilha" : "Como funciona"}</h2>
+        {trilha ? (
+          <div className={estilos.cartaoTrilha}>
+            <b className="ds-u">{trilha.titulo}</b>
+            <Link href="/mapa" className={`ds-am ${estilos.botaoEscuro}`}>Abrir o mapa</Link>
+          </div>
+        ) : (
+          <ol className={estilos.passos}>
+            <li>Escolha a matéria.</li>
+            <li>Conte onde você trava.</li>
+            <li>O Dot monta os níveis da sua trilha.</li>
+          </ol>
+        )}
+        <p className={`ds-mu ${estilos.nota}`}>Há até três tentativas de geração, inclusive se o Dot pedir esclarecimentos.</p>
+        <Image className={estilos.gato} src={imagem("gato-sentado.svg")} alt="" width={252} height={292} unoptimized />
+      </aside>
     </div>
-  </div>;
+  );
 }

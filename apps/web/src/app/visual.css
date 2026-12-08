@@ -1,0 +1,201 @@
+/* Base visual do DotStudy (novo visual). Peças repetidas entre telas: tipografia, botões,
+   cartões, campos e barras. Cores tiradas do rascunho (rascunho.module.css) e do mapa
+   (mapa/mapa.module.css). Cada tela só acrescenta o que é dela no próprio .module.css. */
+
+:root {
+    --ds-fundo: #34271d;
+    --ds-fundo-escuro: #2a1f17;
+    --ds-fundo-elevado: #463629;
+    --ds-borda: #5f4b3d;
+    --ds-taupe: #b49883;
+    --ds-taupe-escuro: #8b7563;
+    --ds-amarelo: #fcc626;
+    --ds-amarelo-claro: #ffe07a;
+    --ds-creme: #f5f2eb;
+    --ds-texto: #ffffff;
+    --ds-texto-suave: #c9bcae;
+    --ds-texto-apagado: #a39080;
+    --ds-certo: #b9dc9a;
+    --ds-certo-texto: #22301a;
+    --ds-errado: #eba596;
+    --ds-errado-texto: #3a1712;
+}
+
+.ds-u {
+    font-family: "Ultra", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--ds-texto);
+}
+
+.ds-am {
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+}
+
+.ds-tp {
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--ds-texto-apagado);
+    margin: 0;
+}
+
+.ds-mu {
+    color: var(--ds-texto-suave);
+}
+
+.ds-link {
+    color: var(--ds-amarelo);
+}
+
+.ds-link:hover {
+    color: var(--ds-amarelo-claro);
+}
+
+/* Botão principal: pílula amarela. */
+.ds-ama {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    min-height: 54px;
+    padding: 0 34px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ds-amarelo);
+    color: var(--ds-fundo);
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.ds-ama:hover {
+    filter: brightness(1.06);
+    color: var(--ds-fundo);
+}
+
+.ds-ama:disabled {
+    filter: grayscale(0.6);
+    cursor: wait;
+}
+
+/* Botão secundário: pílula marrom com degradê que some à esquerda, como no rascunho. */
+.ds-pil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 56px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 0 999px 999px 0;
+    background: linear-gradient(90deg, rgba(52, 39, 29, 0) 0%, #5f4b3d 45%, #8b7563 100%);
+    color: #e2d6ca;
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.05;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.ds-pil:hover {
+    filter: brightness(1.15);
+    color: #fff;
+}
+
+.ds-cartao {
+    background: var(--ds-borda);
+    border-radius: 0 24px 24px 0;
+    padding: 18px 22px;
+}
+
+.ds-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: "Amatic SC", cursive;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--ds-texto);
+}
+
+.ds-campo input,
+.ds-campo textarea,
+.ds-campo select {
+    min-height: 50px;
+    border: 2px solid transparent;
+    border-radius: 0 999px 999px 0;
+    padding: 0 20px;
+    font-family: "Saira", sans-serif;
+    font-size: 16px;
+    background: var(--ds-creme);
+    color: var(--ds-fundo);
+    box-sizing: border-box;
+}
+
+.ds-campo textarea {
+    min-height: 110px;
+    padding: 12px 18px;
+    border-radius: 0 22px 22px 0;
+    resize: vertical;
+}
+
+.ds-campo input[aria-invalid="true"] {
+    border-color: var(--ds-errado);
+}
+
+.ds-erro {
+    margin: 0;
+    font-family: "Saira", sans-serif;
+    font-size: 13px;
+    color: var(--ds-errado);
+}
+
+.ds-barra {
+    display: block;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--ds-fundo);
+    overflow: hidden;
+}
+
+.ds-barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ds-amarelo);
+}
+
+.ds-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ds-pil:focus-visible,
+.ds-ama:focus-visible,
+.ds-link:focus-visible {
+    outline: 3px solid var(--ds-amarelo);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

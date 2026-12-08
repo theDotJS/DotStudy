@@ -1,25 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import pilulas from "../pilulas.module.css";
-import base from "../rascunho.module.css";
+import estilos from "../telas.module.css";
 
-export const metadata: Metadata = {
-  title: "Provas · DotStudy",
-};
+export const metadata: Metadata = { title: "Provas · DotStudy" };
 
-// Fora do MVP: navegação do rascunho. Só Exatas tem tela desenhada.
 export default function Page() {
-  return (
-    <>
-      <h1 className={base.tituloPequeno}>provas</h1>
-      <div className={pilulas.grade}>
-        <Link href="/em-construcao" className={`${base.pilula} ${pilulas.alta}`}>
-          Humanas
-        </Link>
-        <Link href="/provas/exatas" className={`${base.pilula} ${pilulas.alta}`}>
-          Exatas
-        </Link>
-      </div>
-    </>
-  );
+  return <>
+    <h1 className={`ds-tp ${estilos.tituloDaTela}`}>Provas</h1>
+    <p className="ds-mu">A área de provas está em construção. Por enquanto, pratique com as questões da sua trilha.</p>
+    <Link href="/mapa" className="ds-ama">Ir para minha trilha</Link>
+  </>;
 }

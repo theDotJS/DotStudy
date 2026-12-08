@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { imagem } from "@/lib/caminho";
 import estilos from "./rascunho.module.css";
 
 // Itens do menu "|||". Mesma lista do menu do mapa.
@@ -12,8 +13,7 @@ const ITENS_DO_MENU = [
   { href: "/perfil", icone: "fa-regular fa-user", rotulo: "Perfil" },
   { href: "/dotchat", icone: "fa-solid fa-robot", rotulo: "DotChat" },
   { href: "/biblioteca", icone: "fa-solid fa-book-open", rotulo: "Biblioteca" },
-  { href: "/provas", icone: "fa-regular fa-newspaper", rotulo: "Provas" },
-  { href: "/em-construcao", icone: "fa-solid fa-clock-rotate-left", rotulo: "Histórico" },
+  { href: "/provas", icone: "fa-regular fa-newspaper", rotulo: "Provas (em breve)" },
   { href: "/configuracoes", icone: "fa-solid fa-gear", rotulo: "Configurações" },
   { href: "/sair", icone: "fa-solid fa-right-from-bracket", rotulo: "Sair" },
 ];
@@ -22,6 +22,12 @@ const ITENS_DO_MENU = [
 export function Casca({ children }: { children: ReactNode }) {
   const caminho = usePathname();
   const [menuAberto, setMenuAberto] = useState(false);
+
+  useEffect(() => {
+    if (caminho.replace(/\/+$/, "") !== "/em-construcao") {
+      try { sessionStorage.setItem("dotstudy.ultima-pagina", caminho); } catch { /* armazenamento indisponível */ }
+    }
+  }, [caminho]);
 
   useEffect(() => {
     if (!menuAberto) return;
@@ -48,9 +54,9 @@ export function Casca({ children }: { children: ReactNode }) {
           <span />
         </button>
         <Link href="/mapa" className={estilos.logo} aria-label="DotStudy, ir para o mapa">
-          <Image src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/logo.svg`} alt="" width={742} height={172} unoptimized priority />
+          <Image src={imagem("logo.svg")} alt="" width={742} height={172} unoptimized priority />
         </Link>
-        <Image className={estilos.gatoTopo} src={`${process.env.NEXT_PUBLIC_DEMO === "true" ? "/DotStudy/demo" : ""}/rascunho/gato-topo.svg`} alt="" width={295} height={128} unoptimized />
+        <Image className={estilos.gatoTopo} src={imagem("gato-topo.svg")} alt="" width={295} height={128} unoptimized />
       </header>
 
       <nav

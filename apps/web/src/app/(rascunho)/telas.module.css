@@ -1,0 +1,89 @@
+/* Peças das telas simples do grupo (rascunho): Biblioteca, Provas, Configurações e Em construção. */
+
+.tituloDaTela {
+    font-size: 48px;
+    margin: 0 0 24px;
+}
+
+.migalha {
+    text-decoration: none;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.migalha:hover {
+    color: #fff;
+}
+
+.grade4,
+.grade2 {
+    display: grid;
+    gap: 28px 20px;
+    margin-left: calc(-1 * clamp(14px, 4.4vw, 56px));
+}
+
+.grade4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grade2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+}
+
+.pilulaAlta {
+    flex-direction: column;
+    min-height: 120px;
+    font-size: 44px;
+    text-align: center;
+}
+
+.pilulaAlta small {
+    font-family: "Saira", sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: #d8ccc0;
+}
+
+.destaque {
+    background: linear-gradient(90deg, rgba(252, 198, 38, 0) 0%, #e0ae1c 40%, #fcc626 100%);
+    color: var(--ds-fundo);
+}
+
+.destaque small {
+    color: var(--ds-fundo);
+}
+
+.destaque:hover {
+    color: var(--ds-fundo);
+}
+
+.pilulaMedia {
+    min-height: 96px;
+    font-size: 50px;
+}
+
+.pilulaMedia i {
+    font-size: 0.55em;
+}
+
+@media (max-width: 960px) {
+    .grade4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .grade4,
+    .grade2 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .pilulaAlta,
+    .pilulaMedia {
+        min-height: 84px;
+        font-size: 34px;
+    }
+}

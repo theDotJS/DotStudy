@@ -52,8 +52,12 @@ export interface RespostaDeSessao {
 
 export function salvarSessao(sessao: RespostaDeSessao): void {
   salvarToken(sessao.token);
+  salvarUsuario(sessao.usuario);
+}
+
+export function salvarUsuario(usuario: Usuario): void {
   try {
-    localStorage.setItem(CHAVE_DO_USUARIO, JSON.stringify(sessao.usuario));
+    localStorage.setItem(CHAVE_DO_USUARIO, JSON.stringify(usuario));
   } catch {
     // Sem armazenamento, o perfil mostra o texto padrão.
   }

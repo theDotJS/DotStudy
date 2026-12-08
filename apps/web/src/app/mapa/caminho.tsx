@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { caminhoDoNivel } from "@/lib/caminho";
 import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent } from "react";
 import styles from "./mapa.module.css";
 import { ACERTOS_PARA_PASSAR, QUESTOES_POR_NIVEL, acertos } from "./regras";
@@ -340,7 +341,7 @@ export function Caminho({ niveis, ordemDoBalao, aoMudarBalao }: Props) {
             )}
           </p>
           <Link
-            href={`/nivel/${nivelDoBalao.nivelId}`}
+            href={caminhoDoNivel(nivelDoBalao.nivelId)}
             className={`${styles.botao} ${nivelDoBalao.estado === "concluido" ? styles.botaoSecundario : ""}`}
             data-acao
           >
