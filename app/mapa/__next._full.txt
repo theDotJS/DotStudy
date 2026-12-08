@@ -1,27 +1,27 @@
 1:"$Sreact.fragment"
-2:"/DotStudy/app/_next/static/chunks/3ir44eplmpl9c.js"
-3:I[10291,["$2"],"default"]
-4:I[2968,["$2"],"default"]
-8:"/DotStudy/app/_next/static/chunks/0982vy1t5peg8.js"
-9:"/DotStudy/app/_next/static/chunks/3k38u30b34vs9.js"
-a:I[27305,["$2","$8","$9"],"MapaDeNiveis"]
-b:I[82520,["$2"],"OutletBoundary"]
+2:I[5408,[],""]
+3:I[5750,[],""]
+7:"static/chunks/2273-ac146fa95ab62b0b.js"
+8:"static/chunks/1150-668135a3e3bb3737.js"
+9:"static/chunks/app/mapa/page-571be7a4db78f088.js"
+a:I[5623,["2273","$7","1150","$8","8382","$9"],"MapaDeNiveis"]
+b:I[6989,[],"OutletBoundary"]
 c:"$Sreact.suspense"
 e:"ViewportBoundary"
-f:I[82520,["$2"],"$e"]
+f:I[6989,[],"$e"]
 11:"MetadataBoundary"
-12:I[82520,["$2"],"$11"]
-14:I[24462,["$2"],"default",1]
-:HL["/DotStudy/app/_next/static/chunks/0_w4d27bgwgzd.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/2ksdvz_rab3yf.css","style"]
-:HC["/",""]
-6:X
-7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$La",null,{}],[["$","script","script-0",{"src":"/DotStudy/app/_next/static/chunks/0982vy1t5peg8.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/DotStudy/app/_next/static/chunks/3k38u30b34vs9.js","async":true,"nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
-5:[["children",{"s":"mapa","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","mapa",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/0_w4d27bgwgzd.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/2ksdvz_rab3yf.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/DotStudy/app/_next/static/chunks/3ir44eplmpl9c.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-br","className":"h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],false]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/0_w4d27bgwgzd.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/2ksdvz_rab3yf.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"3P0ca7Z6E8kB-zRcqQZVI"}
-6:C
+12:I[6989,[],"$11"]
+14:I[1804,[],"default",1]
+:HL["/DotStudy/app/_next/static/css/7c2b21ae750a3b1e.css","style"]
+:HL["/DotStudy/app/_next/static/css/9d1f363efcdad1c2.css","style"]
+:HL["/DotStudy/app/_next/static/css/3d55dd468dbbb66b.css","style"]
+:HL["/DotStudy/app/_next/static/css/211640509ecf6d95.css","style"]
+5:X
+6:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$La",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/211640509ecf6d95.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+4:[["children",{"s":"mapa","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q6"}]]
+0:{"P":null,"c":["","mapa",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/7c2b21ae750a3b1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/9d1f363efcdad1c2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/3d55dd468dbbb66b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"pt-br","className":"h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],false]}]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"_m86UOniEHxnqTRtZtHNs"}
+5:C
 10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-15:I[60329,["$2"],"IconMark"]
+15:I[3864,[],"IconMark"]
 d:null
-13:[["$","title","0",{"children":"Mapa de Níveis · DotStudy"}],["$","meta","1",{"name":"description","content":"Saiba o que estudar hoje. Trilhas curtas por nível, montadas a partir da sua dificuldade."}],["$","link","2",{"rel":"icon","href":"/DotStudy/app/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L15","3",{}]]
+13:[["$","title","0",{"children":"Mapa de Níveis · DotStudy"}],["$","meta","1",{"name":"description","content":"Saiba o que estudar hoje. Trilhas curtas por nível, montadas a partir da sua dificuldade."}],["$","link","2",{"rel":"icon","href":"/DotStudy/app/favicon.ico?603d046c9a6fdfbb","type":"image/x-icon","sizes":"16x16"}],["$","$L15","3",{}]]

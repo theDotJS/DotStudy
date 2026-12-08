@@ -1,35 +1,38 @@
 1:"$Sreact.fragment"
-2:"/DotStudy/app/_next/static/chunks/3ir44eplmpl9c.js"
-3:I[10291,["$2"],"default"]
-4:I[2968,["$2"],"default"]
-8:"/DotStudy/app/_next/static/chunks/2m3ytpxvdxbae.js"
-9:I[42886,["$2","$8"],"Casca"]
-f:I[7575,["$2","$8"],""]
-10:I[82520,["$2"],"OutletBoundary"]
-11:"$Sreact.suspense"
-14:"ViewportBoundary"
-15:I[82520,["$2"],"$14"]
-16:"MetadataBoundary"
-17:I[82520,["$2"],"$16"]
-18:I[60329,["$2"],"IconMark"]
-:HL["/DotStudy/app/_next/static/chunks/0_w4d27bgwgzd.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/2ksdvz_rab3yf.css","style"]
-:HL["/DotStudy/app/_next/static/chunks/1-y27el6ugxvq.css","style"]
-6:X
-d:X
-d:C
-e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","h1",null,{"className":"ds-tp CtegKq_tituloDaTela","children":"Provas"}],["$","p",null,{"className":"ds-mu","children":"A área de provas está em construção. Por enquanto, pratique com as questões da sua trilha."}],["$","$Lf",null,{"href":"/mapa","className":"ds-ama","children":"Ir para minha trilha"}]],[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/1-y27el6ugxvq.css","precedence":"next"}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$6"}}]]
-b:[["children",{"s":"provas","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@c","v":"$d","s":"$6"},"c":"$Qe"}]]
-7:[["children",{"s":"(rascunho)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/DotStudy/app/_next/static/chunks/2m3ytpxvdxbae.js","async":true}]],["$","$L9",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]}]]}],"p":"$@a","v":null,"s":"$6"},"c":"$Qb"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/0_w4d27bgwgzd.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/07jxrrbifjdrr.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/chunks/2ksdvz_rab3yf.css","precedence":"next"}],["$","script","script-0",{"src":"/DotStudy/app/_next/static/chunks/3ir44eplmpl9c.js","async":true}]],["$","html",null,{"lang":"pt-br","className":"h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],false]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Provas · DotStudy"}],["$","meta","1",{"name":"description","content":"Saiba o que estudar hoje. Trilhas curtas por nível, montadas a partir da sua dificuldade."}],["$","link","2",{"rel":"icon","href":"/DotStudy/app/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$6"}},"a":"$@1a","u":"$@1b","b":"3P0ca7Z6E8kB-zRcqQZVI"}
-12:null
-6:300
-1b:true
-6:C
-1a:0
-c:"$undefined"
-a:"$undefined"
-5:"$undefined"
-19:"$undefined"
-13:"$undefined"
+2:I[5408,[],""]
+3:I[5750,[],""]
+7:"static/chunks/2273-ac146fa95ab62b0b.js"
+8:"static/chunks/1150-668135a3e3bb3737.js"
+9:"static/chunks/app/(rascunho)/layout-f7ee189ef984f260.js"
+a:I[1025,["2273","$7","1150","$8","3600","$9"],"Casca"]
+10:"static/chunks/app/(rascunho)/provas/page-6bf5b80dc5f01c56.js"
+11:I[2273,["2273","$7","7835","$10"],""]
+12:I[6989,[],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[6989,[],"$16"]
+18:"MetadataBoundary"
+19:I[6989,[],"$18"]
+1a:I[3864,[],"IconMark"]
+:HL["/DotStudy/app/_next/static/css/7c2b21ae750a3b1e.css","style"]
+:HL["/DotStudy/app/_next/static/css/9d1f363efcdad1c2.css","style"]
+:HL["/DotStudy/app/_next/static/css/3d55dd468dbbb66b.css","style"]
+:HL["/DotStudy/app/_next/static/css/bc84c22506646870.css","style"]
+:HL["/DotStudy/app/_next/static/css/29580d33e83a7921.css","style"]
+5:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","h1",null,{"className":"ds-tp telas_tituloDaTela__OBoyx","children":"Provas"}],["$","p",null,{"className":"ds-mu","children":"A área de provas está em construção. Por enquanto, pratique com as questões da sua trilha."}],["$","$L11",null,{"href":"/mapa","className":"ds-ama","children":"Ir para minha trilha"}]],[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/29580d33e83a7921.css","precedence":"next"}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$5"}}]]
+c:[["children",{"s":"provas","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@d","v":"$e","s":"$5"},"c":"$Qf"}]]
+6:[["children",{"s":"(rascunho)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/bc84c22506646870.css","precedence":"next"}]],["$","$La",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]}]]}],"p":"$@b","v":null,"s":"$5"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/7c2b21ae750a3b1e.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/9d1f363efcdad1c2.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/DotStudy/app/_next/static/css/3d55dd468dbbb66b.css","precedence":"next"}]],["$","html",null,{"lang":"pt-br","className":"h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],false]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Provas · DotStudy"}],["$","meta","1",{"name":"description","content":"Saiba o que estudar hoje. Trilhas curtas por nível, montadas a partir da sua dificuldade."}],["$","link","2",{"rel":"icon","href":"/DotStudy/app/favicon.ico?603d046c9a6fdfbb","type":"image/x-icon","sizes":"16x16"}],["$","$L1a","3",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$5"}},"a":"$@1c","u":"$@1d","b":"_m86UOniEHxnqTRtZtHNs"}
+14:null
+5:300
+1d:true
+5:C
+1c:0
+d:"$undefined"
+b:"$undefined"
+4:"$undefined"
+1b:"$undefined"
+15:"$undefined"
